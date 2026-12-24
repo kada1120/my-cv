@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "title": "Kada 的履歷",
+    "favicon": "https://kada1120.com/favicon.ico"
+  },
+  "profile": {
+    "name": "Kada Cheong",
+    "nameColor": "#d0dbd3",
+    "role": "HRIS 與薪酬專家",
+    "location": "澳門",
+    "email": "kada1120(at)gmail.com",
+    "phone": "+853-66317630",
+    "avatar": ""
+  },
+  "sidebarSections": [
+    {
+      "title": "專案與 HRIS：",
+      "icon": "fa-asterisk",
+      "type": "bullet_groups",
+      "dividerBefore": false,
+      "groups": [
+        {
+          "name": "SAP SuccessFactors 專案：",
+          "items": [
+            "主導從 0 到 1 的 SAP EC 上線實施",
+            "擔任資料遷移負責人，負責 ECC 至 EC 資料遷移",
+            "協調端到端 UAT 執行",
+            "規劃專案藍圖及自訂工作流程"
+          ]
+        },
+        {
+          "name": "Workday：",
+          "items": [
+            "業務流程（BP）設定",
+            "報表開發（進階 Advanced、矩陣 Matrix）",
+            "計算欄位（Calculated Fields）",
+            "Worklet 與儀表板（Dashboards）",
+            "數據視覺化",
+            "探索分析看板（Discovery Boards）",
+            "PRISM",
+            "EIB 與系統整合",
+            "BIRT 報表（Workday Studio）"
+          ]
+        },
+        {
+          "name": "Workday 安全權限：",
+          "items": [
+            "BP 權限原則",
+            "條件規則",
+            "安全網域（Domain）",
+            "安全群組（角色型、交集型等）"
+          ]
+        },
+        {
+          "name": "ServiceNow：",
+          "items": [
+            "人力資源服務交付（HRSD）",
+            "知識庫（KB）",
+            "記錄產生器（Record Producer）"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "數據、BI 與視覺化",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": false,
+      "items": [
+        {
+          "name": "MS Excel",
+          "percent": 95,
+          "label": "95%"
+        },
+        {
+          "name": "Tableau",
+          "percent": 80,
+          "label": "80%"
+        },
+        {
+          "name": "Power BI",
+          "percent": 75,
+          "label": "75%"
+        },
+        {
+          "name": "SQL Server",
+          "percent": 75,
+          "label": "75%"
+        }
+      ]
+    },
+    {
+      "title": "程式開發與伺服器",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": false,
+      "items": [
+        {
+          "name": "HTML & CSS, Javascript",
+          "percent": 80,
+          "label": "80%"
+        },
+        {
+          "name": "Docker & Docker Compose",
+          "percent": 75,
+          "label": "75%"
+        },
+        {
+          "name": "Linux Ubuntu",
+          "percent": 60,
+          "label": "60%"
+        }
+      ]
+    },
+    {
+      "title": "人力資源與行政管理",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": true,
+      "items": [
+        {
+          "name": "大型薪酬營運管理",
+          "percent": 100,
+          "label": "開業前籌備建置經驗（薪酬、HRIS、C&B）"
+        },
+        {
+          "name": "澳門勞動法與職業稅",
+          "percent": 100,
+          "label": "稅務代扣、M2、M3/M4 申報"
+        },
+        {
+          "name": "澳門特許經營續期（重新競投）",
+          "percent": 100,
+          "label": "精調人力資源數據，突顯企業優勢"
+        }
+      ]
+    },
+    {
+      "title": "語言能力",
+      "icon": "fa-globe",
+      "type": "language_bars",
+      "dividerBefore": true,
+      "items": [
+        {
+          "name": "粵語（母語）",
+          "percent": 100
+        },
+        {
+          "name": "英語",
+          "percent": 80
+        },
+        {
+          "name": "普通話",
+          "percent": 80
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "title": "個人簡介",
+    "icon": "fa-address-card",
+    "paragraphs": [
+      "我土生土長於澳門，在中國內地取得管理學學士學位後返澳，於財務薪酬領域展開職涯。超過七年的薪酬管理實務為我奠定了紮實的營運基礎，其後順利轉型至 HRIS 與報表領域。",
+      "至今累積超過 15 年人力資源科技與營運經驗，專精於在 <b>Workday, SAP SuccessFactors</b> 及 <b>ServiceNow</b> 領域規劃並建置具高影響力的人力資源解決方案架構。曾主導多項複雜的區域性系統實施專案，包括領導涵蓋 20,000 名員工的本地部署至雲端 HRIS 遷移工程，以及執行從 SAP ECC 至 SuccessFactors 的企業級資料轉型。",
+      "職涯期間，我曾管理跨區域薪酬營運，並在開業前系統上線籌備中扮演關鍵角色。憑藉在企業 HRIS 與薪酬領域的深厚專業，我熟練掌握端到端資料管理、系統設定、數據分析與視覺化技術，能將複雜的資訊系統架構轉化為切實可行的管理層決策洞察。"
+    ]
+  },
+  "workExperience": {
+    "title": "工作經歷",
+    "icon": "fa-suitcase",
+    "jobs": [
+      {
+        "titles": [
+          "HRIS 經理 - Galaxy Entertainment Group (澳門銀河娛樂集團)"
+        ],
+        "period": "2025年1月 - ",
+        "isCurrent": true,
+        "currentLabel": "目前",
+        "subSections": [
+          {
+            "heading": "重點專案與實施亮點：",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "端到端實施生命週期：主導全週期 SAP SuccessFactors 部署，涵蓋初期需求收集、方案設計、技術設定、使用者驗收測試（UAT）、系統切換及上線後高度支援（Hypercare）。",
+              "SAP SuccessFactors 上線與資料遷移：親自主導資料轉換、舊系統資料擷取及無縫資料遷移，確保系統上線時的資料完整性。",
+              "人力資源資料與流程轉型：具備優化工作流程（Workflow）的實務經驗，以精簡人力資源服務交付並推動企業資料流現代化。"
+            ]
+          },
+          {
+            "heading": "人力資源資訊系統日常維運（BAU）：",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "主導 HRIS 系統變更請求：管理系統變更請求，確保準時執行、有效控制成本，並達成預期專案成果與效益。",
+              "推動人力資源自動化：統籌人力資源自動化專案，與 IS&T 合作提供創新解決方案建議，提升營運效率。",
+              "精簡與自動化人力資源流程：發掘系統改善機會，精簡並自動化核心人力資源流程，協同 IS&T 落地實施解決方案。",
+              "HRIS 策略與實施：擔任 HRIS 專案組合經理，主導從規劃到部署的端到端專案實施，並制定支援業務成長的策略。",
+              "利害關係人協作與培訓：與利害關係人建立穩固關係，溝通流程變更，並為 HR&A 使用者提供系統培訓。"
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "資深人力資源科技專員 - MGM Macau (美高梅澳門)"
+        ],
+        "period": "2018年10月 - 2024年12月",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "人力資源資訊系統：",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "提供 Workday 專業技術以支援日常維運與開發，包括親自進行業務流程設定、資料上傳（EIB）、測試與問題分析。",
+              "協作處理功能強化請求與新功能開發，負責需求收集、方案設計、測試與變更驗證，同時確保系統整體效能。",
+              "與人力資源業務夥伴緊密合作，提供具價值的解決方案，提升流程效率並帶來優質使用者體驗。",
+              "主動實施系統管控機制以優化營運。",
+              "與同事協作發掘流程改善空間，並建議符合不斷演變之業務需求的系統強化方案。",
+              "為相關對象排程產製自訂 Workday 與 ServiceNow 報表。",
+              "協助新功能發佈，分析現有設定下新增或自動啟用之功能。"
+            ]
+          },
+          {
+            "heading": "人力資源報表與分析：",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "向高階管理層提供數據分析，支援全公司政策決策。",
+              "維護人員編制彙編表，依據業務量控制招聘節奏。",
+              "精調定期政府報表，突顯企業優勢。",
+              "針對多項主題執行人力資源數據分析以促進業務優化。",
+              "以淺顯易懂的方式向相關對象呈現複雜數據。"
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "人力資源經理（海外薪酬） - Suncity Group (太陽城集團)"
+        ],
+        "period": "2018年5月 - 2018年7月",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "督導海外（馬尼拉）薪酬週期營運：",
+            "boldHeading": true,
+            "bulletSymbol": "✧",
+            "items": [
+              "處理馬尼拉海外薪酬營運（雙週發薪）。",
+              "考勤與工時計算（年假、無薪假、產假、侍產假、工傷假等）。",
+              "娛樂場薪酬項目計算（小費、輸贏比率、轉碼獎勵、KPI 獎金等）。",
+              "與當地供應商緊密合作，交叉核對結果以利稽核並確保安全。",
+              "覆核當地法定供款：菲律賓 SSS、PAG-IBIG、Philhealth 及相關稅務。"
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "薪酬主管 - JW Marriott Hotel Macau (澳門JW萬豪酒店)",
+          "薪酬主管 - The Ritz-Carlton, Macau (澳門麗思卡爾頓酒店)"
+        ],
+        "period": "2014年7月 - 2018年5月",
+        "isCurrent": false,
+        "leadText": "負責全流程薪酬週期作業，統籌兩間酒店 1300+ 名員工之薪酬事務：",
+        "subSections": [
+          {
+            "heading": "開業前籌備階段：",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "依據集團標準作業程序（SOP）及當地法例建立 SOP 與計算公式。",
+              "與 IT 及 C&B 合作建置薪酬系統、排班系統及請假申請系統。",
+              "進行代碼清單建立、欄位對應與系統串接設定。",
+              "系統上線前以人工作業方式處理每月薪酬。",
+              "處理職業稅（P-Tax）與撥備提列，以及稅後淨額發薪方案。"
+            ]
+          },
+          {
+            "heading": "開業後營運階段：",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "擔任每月發薪問題的升級處理窗口並執行修正措施。",
+              "支援系統薪酬結算，以及即時／非週期款項計算與發放。",
+              "娛樂場薪酬項目計算（小費、輸贏比率、轉碼獎勵、KPI 獎金等）。",
+              "稅務代扣、SSF 及公積金供款，以及年度 M3/M4 對帳。",
+              "每月向總帳（GL）呈報撥備提列項目（年假、獎金等）。"
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "薪酬主任 - Sands China Ltd. (澳門金沙中國)"
+        ],
+        "period": "2010年9月 - 2014年7月",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "負責大規模跨區域薪酬營運：",
+            "boldHeading": true,
+            "bulletSymbol": "✧",
+            "items": [
+              "確保所有透過交易輸入與系統產生的薪酬相關要素皆準確無誤。",
+              "二次覆核薪酬名冊上的薪酬資料，包括所有收入及扣款調整。",
+              "將排班資料整合至薪酬系統，並維護排班系統。",
+              "退休金計劃及澳門社會保障基金（SSF）。",
+              "香港每月薪酬週期（100 人）及 MPF 對帳與撥備。",
+              "工傷個案覆核與計算，以及勞工部門個案處理。",
+              "每月向總帳（GL）進行費用預提（年假、假日薪金、加班費等）。",
+              "督導薪資單列印協調、薪酬紀錄保存及薪酬熱線查詢。"
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "收貨文員 - JW Marriott Hotel Shenzhen (金茂深圳JW萬豪酒店)"
+        ],
+        "period": "2009年4月 - 2009年8月（實習）",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "依據發票及收貨報告接收並處理送達貨物，核對並登記進貨項目。",
+              "核實及追蹤庫存並核對發票以產製收貨報告，監控準確性。",
+              "在系統（MC）更新收貨碼頭接收之貨品，並協調貨品運送。",
+              "遇有差異時確保開立貸項憑證（Credit Memo），並連同發票提交予應付帳款部門（AP）。",
+              "協助編製會計期末尚未收到發票之清單。"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "學歷",
+    "icon": "fa-certificate",
+    "items": [
+      {
+        "institution": "Jinan University (暨南大學)",
+        "period": "2006 - 2010",
+        "degree": "管理學學士"
+      },
+      {
+        "institution": "Escola Dos Moradores de Macau (澳門坊眾學校)",
+        "period": "2000 - 2006",
+        "degree": "中六畢業"
+      }
+    ]
+  },
+  "certifications": {
+    "title": "專業認證",
+    "icon": "fa-id-badge",
+    "items": [
+      {
+        "title": "Tableau Desktop Specialist",
+        "titleUrl": "",
+        "date": "2021年10月",
+        "detailText": "Tableau Desktop 認證",
+        "detailUrl": "https://www.credly.com/badges/217c77c1-b0c6-4237-b722-c14b2eb013ca"
+      },
+      {
+        "title": "Microsoft Office Specialist",
+        "titleUrl": "",
+        "date": "2021年4月",
+        "detailText": "Microsoft Excel Expert",
+        "detailUrl": "https://www.credly.com/badges/d9a861f7-6f45-4655-a65a-f160371042e1"
+      },
+      {
+        "title": "TOEIC® 測驗",
+        "titleUrl": "https://www.ets.org/toeic.html",
+        "date": "2019年8月",
+        "detailText": "分數：790",
+        "detailUrl": ""
+      }
+    ]
+  },
+  "footer": {
+    "linkedinText": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/kada1120/",
+    "pdfButtonText": "下載 PDF",
+    "pdfFilename": "cv_xkada_com.pdf",
+    "pdfUrl": "",
+    "siteUrl": "https://cv.xkada.com",
+    "authorName": "Kada",
+    "authorUrl": "https://kada1120.com"
+  }
+}

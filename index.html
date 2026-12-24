@@ -266,6 +266,90 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     margin-left: 8px;
     cursor: pointer;
   }
+  /* Language Switcher Bar (hidden in PDF export & print) */
+  #lang-bar {
+    max-width: 1400px;
+    margin: 12px auto 0 auto;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .lang-group {
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    gap: 4px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: #444;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .lang-btn:hover {
+    background: #e0f2f1;
+    color: #00695c;
+  }
+  .lang-btn.active {
+    background: #009688;
+    color: #fff;
+  }
+  .lang-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  #lang-status {
+    font-size: 12px;
+    color: #4a5568;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    display: none;
+    max-width: 100%;
+  }
+  #lang-status.show { display: inline-block; }
+  #lang-status.is-error {
+    background: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+  }
+  #lang-status.is-ok {
+    background: #e0f2f1;
+    color: #004d40;
+  }
+  /* System CJK font stacks for crisp web & html2canvas PDF rendering */
+  html[data-lang="zh-Hant"],
+  html[data-lang="zh-Hant"] body,
+  html[data-lang="zh-Hant"] h1,
+  html[data-lang="zh-Hant"] h2,
+  html[data-lang="zh-Hant"] h3,
+  html[data-lang="zh-Hant"] h4,
+  html[data-lang="zh-Hant"] h5,
+  html[data-lang="zh-Hant"] h6 {
+    font-family: "Roboto", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  }
+  html[data-lang="zh-Hans"],
+  html[data-lang="zh-Hans"] body,
+  html[data-lang="zh-Hans"] h1,
+  html[data-lang="zh-Hans"] h2,
+  html[data-lang="zh-Hans"] h3,
+  html[data-lang="zh-Hans"] h4,
+  html[data-lang="zh-Hans"] h5,
+  html[data-lang="zh-Hans"] h6 {
+    font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  }
   .pdf-btn.is-generating {
     opacity: 0.7;
     pointer-events: none;
@@ -313,7 +397,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   }
   @media print {
     @page { size: A4 portrait; margin: 8mm; }
-    .no-print { display: none !important; }
+    .no-print, .no-pdf { display: none !important; }
     body {
       background-color: #fff !important;
       -webkit-print-color-adjust: exact !important;
@@ -366,6 +450,16 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   <span id="local-loader-msg">本機直接開啟（file://）受瀏覽器 CORS 限制，請選擇同目錄的 <b>resume.json</b> 載入履歷資料：</span>
   <button type="button" onclick="document.getElementById('json-file-input').click()">選擇 resume.json</button>
   <input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
+</div>
+
+<!-- Language Switcher Bar (excluded from exported/printed PDF) -->
+<div id="lang-bar" class="no-print no-pdf" aria-label="Language Switcher">
+  <span id="lang-status" role="status" aria-live="polite"></span>
+  <div class="lang-group" role="group" aria-label="CV Language">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+    <button type="button" class="lang-btn" data-lang="zh-Hans">簡體中文</button>
+  </div>
 </div>
 
 <!-- PDF Capture Area (includes main CV grid + footer) -->
@@ -431,7 +525,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 </div>
 
 <footer id="cv-footer" class="w3-container w3-teal w3-center w3-margin-top">
-  <p>Find me on <a id="footer-linkedin" href="#" target="_blank" style="color:white">LinkedIn</a></p>
+  <p><span id="footer-find-label">Find me on</span> <a id="footer-linkedin" href="#" target="_blank" style="color:white">LinkedIn</a></p>
   <p id="footer-pdf-row" class="no-print no-pdf"><a id="footer-pdf-link" href="#download-pdf" class="pdf-btn">Download PDF</a></p>
   <p><a id="footer-site" href="#" target="_blank"></a> by <a id="footer-author" href="#" target="_blank"></a></p>
 </footer>
@@ -441,8 +535,65 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
 <script>
 (function() {
+  // =========================================================================
+  // 多語言即時翻譯設定（只需維護一份英文 resume.json）
+  // 1) 部署好 Cloudflare Worker（worker.js + wrangler.toml）後，把網址填入 workerUrl
+  //    例如：'https://cv-translate.你的子網域.workers.dev' 或 'https://cv.xkada.com/api/translate'
+  // 2) 若 workerUrl 留空或暫時無法連線，前端會自動嘗試載入 staticFiles 中的對應靜態 JSON
+  // =========================================================================
+  const TRANSLATION_CONFIG = {
+    workerUrl: '',
+    staticFiles: {
+      'zh-Hant': 'resume.zh-Hant.json',
+      'zh-Hans': 'resume.zh-Hans.json'
+    },
+    cachePrefix: 'kada_cv_i18n_v1_'
+  };
+
   const CACHE_KEY = 'kada_resume_json_cache_v1';
+  const PCT_RE = /^\s*\d+(\.\d+)?\s*%\s*$/;
+
+  const UI_TEXT = {
+    en: {
+      findMeOn: 'Find me on',
+      pdfBtnFallback: 'Download PDF',
+      generatingPdf: 'Generating PDF...',
+      translating: '',
+      cachedBadge: '',
+      aiBadge: '',
+      staticBadge: '',
+      unconfigured: '',
+      errorFallback: ''
+    },
+    'zh-Hant': {
+      findMeOn: '聯絡我：',
+      pdfBtnFallback: '下載 PDF',
+      generatingPdf: '產生 PDF 中...',
+      translating: 'AI 即時翻譯中（首次約需 5–15 秒，之後快取秒開）…',
+      cachedBadge: '繁體中文（AI 翻譯 · 已快取）',
+      aiBadge: '繁體中文（AI 即時翻譯完成）',
+      staticBadge: '繁體中文（靜態譯本）',
+      unconfigured: '尚未設定翻譯 API（workerUrl），且找不到 resume.zh-Hant.json；目前維持顯示英文原版。',
+      errorFallback: '即時翻譯暫時無法使用，已維持顯示英文原版。'
+    },
+    'zh-Hans': {
+      findMeOn: '联系我：',
+      pdfBtnFallback: '下载 PDF',
+      generatingPdf: '生成 PDF 中...',
+      translating: 'AI 实时翻译中（首次约需 5–15 秒，之后缓存秒开）…',
+      cachedBadge: '简体中文（AI 翻译 · 已缓存）',
+      aiBadge: '简体中文（AI 实时翻译完成）',
+      staticBadge: '简体中文（静态译本）',
+      unconfigured: '尚未设置翻译 API（workerUrl），且找不到 resume.zh-Hans.json；目前保持显示英文原版。',
+      errorFallback: '实时翻译暂时无法使用，已保持显示英文原版。'
+    }
+  };
+
+  let originalData = null;
   let currentData = null;
+  let currentLang = 'en';
+  let activeRequestId = 0;
+  let sourceHashCache = null;
 
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
@@ -454,8 +605,233 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       .replace(/'/g, '&#39;');
   }
 
-  function renderResume(data) {
+  // Allow only safe inline bold/break tags inside summary paragraphs after AI translation
+  function sanitizeSummaryHtml(str) {
+    const escaped = escapeHtml(str);
+    return escaped
+      .replace(/&lt;b&gt;/gi, '<b>')
+      .replace(/&lt;\/b&gt;/gi, '</b>')
+      .replace(/&lt;strong&gt;/gi, '<strong>')
+      .replace(/&lt;\/strong&gt;/gi, '</strong>')
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+  }
+
+  function deepClone(obj) {
+    if (typeof structuredClone === 'function') return structuredClone(obj);
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function normalizeLang(val) {
+    if (!val) return 'en';
+    const lower = String(val).trim().toLowerCase();
+    if (lower === 'zh-hant' || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower === 'tc' || lower === 'hant') {
+      return 'zh-Hant';
+    }
+    if (lower === 'zh-hans' || lower === 'zh-cn' || lower === 'zh-sg' || lower === 'sc' || lower === 'hans') {
+      return 'zh-Hans';
+    }
+    return 'en';
+  }
+
+  // Must match worker.js extractTranslatable() identically so hashes & paths align
+  function extractTranslatable(d) {
+    const out = {};
+    const add = function(path, val) {
+      if (typeof val === 'string' && val.trim()) out[path] = val;
+    };
+
+    if (d && d.meta) add('meta.title', d.meta.title);
+
+    const p = (d && d.profile) || {};
+    add('profile.role', p.role);
+    add('profile.location', p.location);
+
+    (d && d.sidebarSections || []).forEach(function(sec, i) {
+      add('sidebarSections.' + i + '.title', sec.title);
+      if (sec.type === 'bullet_groups') {
+        (sec.groups || []).forEach(function(g, j) {
+          add('sidebarSections.' + i + '.groups.' + j + '.name', g.name);
+          (g.items || []).forEach(function(it, k) {
+            add('sidebarSections.' + i + '.groups.' + j + '.items.' + k, it);
+          });
+        });
+      } else if (sec.type === 'skill_bars') {
+        (sec.items || []).forEach(function(it, j) {
+          add('sidebarSections.' + i + '.items.' + j + '.name', it.name);
+          if (typeof it.label === 'string' && it.label.trim() && !PCT_RE.test(it.label)) {
+            add('sidebarSections.' + i + '.items.' + j + '.label', it.label);
+          }
+        });
+      } else if (sec.type === 'language_bars') {
+        (sec.items || []).forEach(function(it, j) {
+          add('sidebarSections.' + i + '.items.' + j + '.name', it.name);
+        });
+      }
+    });
+
+    const s = (d && d.summary) || {};
+    add('summary.title', s.title);
+    (s.paragraphs || []).forEach(function(para, i) {
+      add('summary.paragraphs.' + i, para);
+    });
+
+    const w = (d && d.workExperience) || {};
+    add('workExperience.title', w.title);
+    (w.jobs || []).forEach(function(job, i) {
+      (job.titles || []).forEach(function(t, j) {
+        add('workExperience.jobs.' + i + '.titles.' + j, t);
+      });
+      add('workExperience.jobs.' + i + '.period', job.period);
+      if (job.isCurrent && job.currentLabel) {
+        add('workExperience.jobs.' + i + '.currentLabel', job.currentLabel);
+      }
+      if (job.leadText) {
+        add('workExperience.jobs.' + i + '.leadText', job.leadText);
+      }
+      (job.subSections || []).forEach(function(sub, j) {
+        add('workExperience.jobs.' + i + '.subSections.' + j + '.heading', sub.heading);
+        (sub.items || []).forEach(function(it, k) {
+          add('workExperience.jobs.' + i + '.subSections.' + j + '.items.' + k, it);
+        });
+      });
+    });
+
+    const e = (d && d.education) || {};
+    add('education.title', e.title);
+    (e.items || []).forEach(function(it, i) {
+      add('education.items.' + i + '.institution', it.institution);
+      add('education.items.' + i + '.degree', it.degree);
+    });
+
+    const c = (d && d.certifications) || {};
+    add('certifications.title', c.title);
+    (c.items || []).forEach(function(it, i) {
+      add('certifications.items.' + i + '.title', it.title);
+      add('certifications.items.' + i + '.date', it.date);
+      add('certifications.items.' + i + '.detailText', it.detailText);
+    });
+
+    return out;
+  }
+
+  function applyTranslationMap(baseData, map) {
+    const cloned = deepClone(baseData);
+    Object.keys(map || {}).forEach(function(path) {
+      const val = map[path];
+      if (typeof val !== 'string') return;
+      const parts = path.split('.');
+      let target = cloned;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const key = parts[i];
+        const idx = /^\d+$/.test(key) ? Number(key) : key;
+        if (target === null || target === undefined || !(idx in target)) {
+          target = null;
+          break;
+        }
+        target = target[idx];
+      }
+      if (target !== null && target !== undefined) {
+        const last = parts[parts.length - 1];
+        const lastIdx = /^\d+$/.test(last) ? Number(last) : last;
+        if (lastIdx in target && typeof target[lastIdx] === 'string') {
+          target[lastIdx] = val;
+        }
+      }
+    });
+    return cloned;
+  }
+
+  function fallbackHash(str) {
+    let h1 = 0xdeadbeef ^ str.length;
+    let h2 = 0x41c6ce57 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  async function computeSourceHash(data) {
+    const serialized = JSON.stringify(extractTranslatable(data));
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+      try {
+        const buf = new TextEncoder().encode(serialized);
+        const digest = await window.crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(digest)).map(function(b) {
+          return b.toString(16).padStart(2, '0');
+        }).join('').slice(0, 16);
+      } catch (_) {}
+    }
+    return fallbackHash(serialized);
+  }
+
+  function setStatus(message, type) {
+    const el = document.getElementById('lang-status');
+    if (!el) return;
+    el.className = '';
+    if (!message) {
+      el.textContent = '';
+      return;
+    }
+    el.textContent = message;
+    el.classList.add('show');
+    if (type === 'error') el.classList.add('is-error');
+    if (type === 'ok') el.classList.add('is-ok');
+  }
+
+  function updateLangButtons(activeLang, busy) {
+    document.querySelectorAll('#lang-bar .lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === activeLang);
+      btn.disabled = Boolean(busy);
+    });
+  }
+
+  function updateUrlLangParam(lang) {
+    try {
+      const url = new URL(window.location.href);
+      if (lang === 'en') {
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
+      window.history.replaceState({}, '', url.toString());
+    } catch (_) {}
+  }
+
+  function buildWorkerEndpoint(workerUrl, lang) {
+    const trimmed = workerUrl.trim();
+    const sep = trimmed.indexOf('?') === -1 ? '?' : '&';
+    return trimmed + sep + 'lang=' + encodeURIComponent(lang);
+  }
+
+  function readLocalTranslationCache(lang, hash) {
+    try {
+      const raw = localStorage.getItem(TRANSLATION_CONFIG.cachePrefix + lang + '_' + hash);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeLocalTranslationCache(lang, hash, map) {
+    try {
+      localStorage.setItem(TRANSLATION_CONFIG.cachePrefix + lang + '_' + hash, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function renderResume(data, lang) {
+    const renderLang = normalizeLang(lang || currentLang);
+    currentLang = renderLang;
     currentData = data;
+    const ui = UI_TEXT[renderLang] || UI_TEXT.en;
+
+    document.documentElement.lang = renderLang;
+    document.documentElement.setAttribute('data-lang', renderLang);
 
     // Meta
     if (data.meta) {
@@ -476,21 +852,21 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
     // Sidebar Sections
     const sbContainer = document.getElementById('sidebar-sections');
-    sbContainer.innerHTML = (data.sidebarSections || []).map(sec => {
+    sbContainer.innerHTML = (data.sidebarSections || []).map(function(sec) {
       let html = '';
       if (sec.dividerBefore) html += '<hr>';
       const extraClass = sec.type === 'language_bars' ? ' w3-text-theme' : '';
       html += `<p class="w3-large${extraClass}"><b><i class="fa ${escapeHtml(sec.icon || 'fa-asterisk')} fa-fw w3-margin-right w3-text-teal"></i>${escapeHtml(sec.title)}</b></p>`;
 
       if (sec.type === 'bullet_groups') {
-        (sec.groups || []).forEach(g => {
-          const lis = (g.items || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
+        (sec.groups || []).forEach(function(g) {
+          const lis = (g.items || []).map(function(item) { return `<li>${escapeHtml(item)}</li>`; }).join('');
           html += `<p>${escapeHtml(g.name)}<ul>${lis}</ul></p>`;
           html += `<div class="w3-light-grey w3-round-xlarge w3-small"><div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:100%"><div class="w3-center w3-text-white"> </div></div></div>`;
         });
         html += '<br>';
       } else if (sec.type === 'skill_bars') {
-        (sec.items || []).forEach(item => {
+        (sec.items || []).forEach(function(item) {
           const pct = Number(item.percent) || 0;
           const label = item.label !== undefined ? item.label : (pct + '%');
           html += `<p>${escapeHtml(item.name)}</p>`;
@@ -498,7 +874,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         });
         html += '<br>';
       } else if (sec.type === 'language_bars') {
-        (sec.items || []).forEach(item => {
+        (sec.items || []).forEach(function(item) {
           const pct = Number(item.percent) || 0;
           html += `<p>${escapeHtml(item.name)}</p>`;
           html += `<div class="w3-light-grey w3-round-xlarge"><div class="w3-round-xlarge w3-teal" style="height:24px;width:${pct}%"></div></div>`;
@@ -512,21 +888,23 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     const sum = data.summary || {};
     document.getElementById('summary-title').textContent = sum.title || 'Summary';
     document.getElementById('summary-icon').className = `fa ${escapeHtml(sum.icon || 'fa-address-card')} fa-fw w3-margin-right w3-xxlarge w3-text-teal`;
-    document.getElementById('summary-body').innerHTML = (sum.paragraphs || []).map(para => `<p>${para}</p>`).join('');
+    document.getElementById('summary-body').innerHTML = (sum.paragraphs || []).map(function(para) {
+      return `<p>${sanitizeSummaryHtml(para)}</p>`;
+    }).join('');
 
     // Work Experience
     const work = data.workExperience || {};
     document.getElementById('work-title').textContent = work.title || 'Work Experience';
     document.getElementById('work-icon').className = `fa ${escapeHtml(work.icon || 'fa-suitcase')} fa-fw w3-margin-right w3-xxlarge w3-text-teal`;
     const jobs = work.jobs || [];
-    document.getElementById('work-list').innerHTML = jobs.map((job, idx) => {
+    document.getElementById('work-list').innerHTML = jobs.map(function(job, idx) {
       const isLast = idx === jobs.length - 1;
-      const titlesHtml = (job.titles || []).map(t => escapeHtml(t)).join('<br>');
+      const titlesHtml = (job.titles || []).map(function(t) { return escapeHtml(t); }).join('<br>');
       const periodHtml = job.isCurrent
         ? `${escapeHtml(job.period)}<span class="w3-tag w3-teal w3-round">${escapeHtml(job.currentLabel || 'Current')}</span>`
         : escapeHtml(job.period);
       const leadHtml = job.leadText ? `<p><b>${escapeHtml(job.leadText)}</b></p>` : '';
-      const subHtml = (job.subSections || []).map(sub => {
+      const subHtml = (job.subSections || []).map(function(sub) {
         let block = '';
         if (sub.heading) {
           block += sub.boldHeading
@@ -534,7 +912,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
             : `<p>${escapeHtml(sub.heading)}</p>`;
         }
         const sym = escapeHtml(sub.bulletSymbol || '✦');
-        const lines = (sub.items || []).map(it => `${sym} ${escapeHtml(it)}`).join('<br>');
+        const lines = (sub.items || []).map(function(it) { return `${sym} ${escapeHtml(it)}`; }).join('<br>');
         if (lines) block += `<p>${lines}</p>`;
         return block;
       }).join('');
@@ -547,7 +925,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     document.getElementById('edu-title').textContent = edu.title || 'Education';
     document.getElementById('edu-icon').className = `fa ${escapeHtml(edu.icon || 'fa-certificate')} fa-fw w3-margin-right w3-xxlarge w3-text-teal`;
     const eduItems = edu.items || [];
-    document.getElementById('edu-list').innerHTML = eduItems.map((item, idx) => {
+    document.getElementById('edu-list').innerHTML = eduItems.map(function(item, idx) {
       const isLast = idx === eduItems.length - 1;
       return `<div class="w3-container"><h5 class="w3-opacity"><b>${escapeHtml(item.institution)}</b></h5><h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>${escapeHtml(item.period)}</h6><p>${escapeHtml(item.degree)}</p>${isLast ? '' : '<hr>'}</div>`;
     }).join('');
@@ -557,7 +935,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     document.getElementById('cert-title').textContent = cert.title || 'Certification';
     document.getElementById('cert-icon').className = `fa ${escapeHtml(cert.icon || 'fa-id-badge')} fa-fw w3-margin-right w3-xxlarge w3-text-teal`;
     const certItems = cert.items || [];
-    document.getElementById('cert-list').innerHTML = certItems.map((item, idx) => {
+    document.getElementById('cert-list').innerHTML = certItems.map(function(item, idx) {
       const isLast = idx === certItems.length - 1;
       const titleInner = item.titleUrl
         ? `<a href="${escapeHtml(item.titleUrl)}" target="_blank">${escapeHtml(item.title)}</a>`
@@ -570,17 +948,29 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
     // Footer
     const ft = data.footer || {};
+    const findEl = document.getElementById('footer-find-label');
+    if (findEl) findEl.textContent = ui.findMeOn;
+
     const liEl = document.getElementById('footer-linkedin');
     liEl.href = ft.linkedinUrl || '#';
     liEl.textContent = ft.linkedinText || 'LinkedIn';
 
+    const basePdfName = ft.pdfFilename || 'cv_xkada_com.pdf';
+    const localizedPdfName = renderLang === 'en'
+      ? basePdfName
+      : basePdfName.replace(/\.pdf$/i, '') + '_' + renderLang + '.pdf';
+
     const pdfEl = document.getElementById('footer-pdf-link');
-    const pdfButtonLabel = ft.pdfButtonText || 'Download PDF';
+    const pdfButtonLabel = renderLang === 'en'
+      ? (ft.pdfButtonText || ui.pdfBtnFallback)
+      : ui.pdfBtnFallback;
     pdfEl.textContent = pdfButtonLabel;
     pdfEl.classList.remove('is-generating');
-    if (ft.pdfUrl) {
+
+    // Only use static pdfUrl on English; translated views always export live translated PDF
+    if (renderLang === 'en' && ft.pdfUrl) {
       pdfEl.href = ft.pdfUrl;
-      pdfEl.setAttribute('download', ft.pdfFilename || 'cv_xkada_com.pdf');
+      pdfEl.setAttribute('download', localizedPdfName);
       pdfEl.onclick = null;
     } else {
       pdfEl.href = '#download-pdf';
@@ -590,7 +980,6 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       pdfEl.onclick = function(e) {
         e.preventDefault();
         if (isGeneratingPdf) return;
-        const filename = ft.pdfFilename || 'cv_xkada_com.pdf';
         if (typeof html2pdf === 'undefined') {
           window.print();
           return;
@@ -598,7 +987,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
         isGeneratingPdf = true;
         pdfEl.classList.add('is-generating');
-        pdfEl.textContent = 'Generating PDF...';
+        pdfEl.textContent = ui.generatingPdf;
 
         const element = document.getElementById('pdf-capture-area');
         const oldScrollX = window.scrollX || window.pageXOffset || 0;
@@ -665,7 +1054,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 
           return html2pdf().set({
             margin: 0,
-            filename: filename,
+            filename: localizedPdfName,
             image: { type: 'jpeg', quality: 0.96 },
             pagebreak: { mode: [] },
             html2canvas: {
@@ -678,6 +1067,8 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
               windowWidth: Math.max(1200, wPx + 40),
               backgroundColor: '#f1f1f1',
               onclone: function(clonedDoc) {
+                clonedDoc.documentElement.lang = renderLang;
+                clonedDoc.documentElement.setAttribute('data-lang', renderLang);
                 clonedDoc.documentElement.style.overflow = 'visible';
                 clonedDoc.body.style.overflow = 'visible';
                 clonedDoc.body.style.margin = '0';
@@ -716,6 +1107,126 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     authEl.textContent = ft.authorName || '';
   }
 
+  async function switchLanguage(requestedLang, options) {
+    const lang = normalizeLang(requestedLang);
+    const silentUrl = options && options.silentUrl;
+    if (!originalData) {
+      currentLang = lang;
+      updateLangButtons(lang, false);
+      return;
+    }
+
+    const reqId = ++activeRequestId;
+    if (!silentUrl) updateUrlLangParam(lang);
+
+    if (lang === 'en') {
+      renderResume(originalData, 'en');
+      updateLangButtons('en', false);
+      setStatus('', '');
+      return;
+    }
+
+    const ui = UI_TEXT[lang] || UI_TEXT['zh-Hant'];
+    updateLangButtons(lang, true);
+
+    if (!sourceHashCache) {
+      sourceHashCache = await computeSourceHash(originalData);
+      if (reqId !== activeRequestId) return;
+    }
+
+    // 1) Browser localStorage cache hit (hash matches current English resume.json)
+    const cachedMap = readLocalTranslationCache(lang, sourceHashCache);
+    if (cachedMap) {
+      const translatedData = applyTranslationMap(originalData, cachedMap);
+      renderResume(translatedData, lang);
+      updateLangButtons(lang, false);
+      setStatus(ui.cachedBadge, 'ok');
+      return;
+    }
+
+    setStatus(ui.translating, '');
+
+    // 2) Cloudflare Worker real-time AI translation (with Worker KV hash cache)
+    const workerUrl = (TRANSLATION_CONFIG.workerUrl || '').trim();
+    if (workerUrl) {
+      try {
+        const res = await fetch(buildWorkerEndpoint(workerUrl, lang), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const payload = await res.json();
+        if (reqId !== activeRequestId) return;
+        if (payload && payload.translations && typeof payload.translations === 'object') {
+          const translatedData = applyTranslationMap(originalData, payload.translations);
+          writeLocalTranslationCache(lang, sourceHashCache, payload.translations);
+          renderResume(translatedData, lang);
+          updateLangButtons(lang, false);
+          setStatus(payload.cached ? ui.cachedBadge : ui.aiBadge, 'ok');
+          return;
+        }
+        throw new Error('Invalid translation payload');
+      } catch (err) {
+        console.warn('Worker translation failed, trying static fallback:', err);
+        if (reqId !== activeRequestId) return;
+      }
+    }
+
+    // 3) Static translated JSON fallback (e.g. resume.zh-Hant.json from GitHub Actions)
+    const staticFile = TRANSLATION_CONFIG.staticFiles && TRANSLATION_CONFIG.staticFiles[lang];
+    if (staticFile) {
+      try {
+        const res = await fetch(staticFile, { cache: 'no-store' });
+        if (res.ok) {
+          const staticJson = await res.json();
+          if (reqId !== activeRequestId) return;
+          // Accept either a full resume JSON or a flat translation map
+          let translatedData;
+          if (staticJson && staticJson.translations && typeof staticJson.translations === 'object') {
+            translatedData = applyTranslationMap(originalData, staticJson.translations);
+          } else if (staticJson && (staticJson.workExperience || staticJson.summary || staticJson.profile)) {
+            translatedData = deepClone(originalData);
+            const merged = Object.assign({}, staticJson);
+            if (!merged.profile || !merged.profile.avatar) {
+              merged.profile = Object.assign({}, originalData.profile, merged.profile || {});
+              merged.profile.avatar = originalData.profile.avatar;
+            }
+            translatedData = merged;
+          } else {
+            translatedData = applyTranslationMap(originalData, staticJson);
+          }
+          renderResume(translatedData, lang);
+          updateLangButtons(lang, false);
+          setStatus(ui.staticBadge, 'ok');
+          return;
+        }
+      } catch (_) {}
+    }
+
+    if (reqId !== activeRequestId) return;
+    renderResume(originalData, 'en');
+    updateLangButtons('en', false);
+    setStatus(workerUrl ? ui.errorFallback : ui.unconfigured, 'error');
+  }
+
+  function loadBaseResume(parsed, preferredLang) {
+    originalData = parsed;
+    sourceHashCache = null;
+    renderResume(parsed, 'en');
+    const targetLang = normalizeLang(preferredLang);
+    if (targetLang !== 'en') {
+      switchLanguage(targetLang, { silentUrl: true });
+    } else {
+      updateLangButtons('en', false);
+      setStatus('', '');
+    }
+  }
+
+  // Bind language switcher buttons
+  document.querySelectorAll('#lang-bar .lang-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const target = btn.getAttribute('data-lang');
+      switchLanguage(target);
+    });
+  });
+
   // File picker handler for local file:// fallback
   document.getElementById('json-file-input').addEventListener('change', function(e) {
     const file = e.target.files[0];
@@ -725,7 +1236,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       try {
         const parsed = JSON.parse(evt.target.result);
         try { localStorage.setItem(CACHE_KEY, evt.target.result); } catch (_) {}
-        renderResume(parsed);
+        loadBaseResume(parsed, 'en');
         document.getElementById('local-loader-msg').innerHTML = '已載入 <b>' + escapeHtml(file.name) + '</b>（已快取於本機瀏覽器，日後重新整理可自動顯示）：';
       } catch (err) {
         alert('JSON 格式錯誤：' + err.message);
@@ -745,7 +1256,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         try {
           const parsed = JSON.parse(evt.target.result);
           try { localStorage.setItem(CACHE_KEY, evt.target.result); } catch (_) {}
-          renderResume(parsed);
+          loadBaseResume(parsed, 'en');
           document.getElementById('local-loader-banner').style.display = 'none';
         } catch (err) {
           alert('JSON 格式錯誤：' + err.message);
@@ -755,25 +1266,26 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     }
   });
 
-  // Load resume.json (supports ?data=other.json override)
+  // Load resume.json (supports ?data=other.json and ?lang=zh-Hant|zh-Hans)
   const params = new URLSearchParams(window.location.search);
   const jsonPath = params.get('data') || 'resume.json';
+  const initialLang = normalizeLang(params.get('lang'));
 
   fetch(jsonPath, { cache: 'no-store' })
-    .then(res => {
+    .then(function(res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     })
-    .then(data => {
-      renderResume(data);
+    .then(function(data) {
+      loadBaseResume(data, initialLang);
     })
-    .catch(() => {
+    .catch(function() {
       // Fallback for direct file:// opening when browser blocks fetch()
       document.getElementById('local-loader-banner').style.display = 'block';
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
-          renderResume(JSON.parse(cached));
+          loadBaseResume(JSON.parse(cached), initialLang);
           document.getElementById('local-loader-msg').innerHTML = '本機快取模式（更新 <b>resume.json</b> 後請點右側重新選取以同步）：';
         }
       } catch (_) {}
