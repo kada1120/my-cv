@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "title": "Currículo de Kada",
+    "favicon": "https://kada1120.com/favicon.ico"
+  },
+  "profile": {
+    "name": "Kada Cheong",
+    "nameColor": "#d0dbd3",
+    "role": "Especialista em HRIS e Processamento Salarial",
+    "location": "Macau",
+    "email": "kada1120(at)gmail.com",
+    "phone": "+853-66317630",
+    "avatar": ""
+  },
+  "sidebarSections": [
+    {
+      "title": "Projetos e HRIS:",
+      "icon": "fa-asterisk",
+      "type": "bullet_groups",
+      "dividerBefore": false,
+      "groups": [
+        {
+          "name": "Projeto SAP SuccessFactors:",
+          "items": [
+            "Liderança da implementação de raiz (0 a 1) do SAP EC",
+            "Responsável pela migração de dados de ECC para EC",
+            "Coordenação da execução de UAT de ponta a ponta",
+            "Conceção de blueprints e fluxos de trabalho personalizados"
+          ]
+        },
+        {
+          "name": "Workday:",
+          "items": [
+            "Configuração de Processos de Negócio (BP)",
+            "Relatórios (Advanced, Matrix)",
+            "Campos Calculados",
+            "Worklets e Painéis (Dashboards)",
+            "Visualização de Dados",
+            "Quadros de Descoberta (Discovery Boards)",
+            "PRISM",
+            "EIB e Integrações",
+            "Relatórios BIRT (Workday Studio)"
+          ]
+        },
+        {
+          "name": "Segurança Workday:",
+          "items": [
+            "Política de BP",
+            "Regras de Condição",
+            "Domínio",
+            "Grupos de Segurança (Baseados em Funções, Interseção, etc.)"
+          ]
+        },
+        {
+          "name": "ServiceNow:",
+          "items": [
+            "Prestação de Serviços de Recursos Humanos (HRSD)",
+            "Base de Conhecimento (KB)",
+            "Gerador de Registos (Record Producer)"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dados, BI e Visualização",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": false,
+      "items": [
+        {
+          "name": "MS Excel",
+          "percent": 95,
+          "label": "95%"
+        },
+        {
+          "name": "Tableau",
+          "percent": 80,
+          "label": "80%"
+        },
+        {
+          "name": "Power BI",
+          "percent": 75,
+          "label": "75%"
+        },
+        {
+          "name": "SQL Server",
+          "percent": 75,
+          "label": "75%"
+        }
+      ]
+    },
+    {
+      "title": "Programação e Servidores",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": false,
+      "items": [
+        {
+          "name": "HTML & CSS, Javascript",
+          "percent": 80,
+          "label": "80%"
+        },
+        {
+          "name": "Docker & Docker Compose",
+          "percent": 75,
+          "label": "75%"
+        },
+        {
+          "name": "Linux Ubuntu",
+          "percent": 60,
+          "label": "60%"
+        }
+      ]
+    },
+    {
+      "title": "Recursos Humanos e Administração",
+      "icon": "fa-asterisk",
+      "type": "skill_bars",
+      "dividerBefore": true,
+      "items": [
+        {
+          "name": "Operações Salariais de Grande Dimensão",
+          "percent": 100,
+          "label": "Experiência de pré-abertura (Processamento Salarial, HRIS, C&B)"
+        },
+        {
+          "name": "Lei das Relações de Trabalho e Imposto Profissional de Macau",
+          "percent": 100,
+          "label": "Retenção na fonte, M2, M3/M4"
+        },
+        {
+          "name": "Renovação da Concessão de Macau (Novo Concurso)",
+          "percent": 100,
+          "label": "Refinamento de indicadores de Recursos Humanos para destacar a solidez da empresa"
+        }
+      ]
+    },
+    {
+      "title": "Idiomas",
+      "icon": "fa-globe",
+      "type": "language_bars",
+      "dividerBefore": true,
+      "items": [
+        {
+          "name": "Cantonense (língua materna)",
+          "percent": 100
+        },
+        {
+          "name": "Inglês",
+          "percent": 80
+        },
+        {
+          "name": "Mandarim",
+          "percent": 80
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "title": "Resumo",
+    "icon": "fa-address-card",
+    "paragraphs": [
+      "Nascido e criado em Macau, concluí a Licenciatura em Gestão na China Continental antes de regressar a Macau para iniciar a minha carreira na área Financeira e de Processamento Salarial. Mais de sete anos em processamento salarial estabeleceram uma base operacional sólida antes da minha transição para as áreas de HRIS e Relatórios.",
+      "Atualmente, com mais de 15 anos de experiência em Tecnologia e Operações de Recursos Humanos, especializo-me na arquitetura de soluções de Recursos Humanos de elevado impacto em <b>Workday, SAP SuccessFactors</b> e <b>ServiceNow</b>. O meu percurso inclui a direção de implementações regionais complexas, nomeadamente a liderança de uma migração de HRIS local para a nuvem abrangendo 20,000 colaboradores e a execução de uma transformação de dados a nível empresarial de SAP ECC para SuccessFactors.",
+      "Ao longo da minha carreira, geri operações salariais multirregionais e desempenhei um papel fundamental em lançamentos de sistemas em fase de pré-abertura. A minha sólida especialização em HRIS empresarial e processamento salarial sustenta a proficiência na gestão de dados de ponta a ponta, configuração de sistemas, análise e visualização de dados, permitindo-me traduzir arquiteturas complexas de sistemas de informação em conclusões práticas de nível executivo."
+    ]
+  },
+  "workExperience": {
+    "title": "Experiência Profissional",
+    "icon": "fa-suitcase",
+    "jobs": [
+      {
+        "titles": [
+          "HRIS Manager - Galaxy Entertainment Group (澳門銀河娛樂集團)"
+        ],
+        "period": "Jan 2025 - ",
+        "isCurrent": true,
+        "currentLabel": "Atual",
+        "subSections": [
+          {
+            "heading": "Principais Projetos e Destaques de Implementação:",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "Ciclo de Vida de Implementação de Ponta a Ponta: Liderança de implementações de ciclo completo do SAP SuccessFactors, desde o levantamento inicial de requisitos e desenho da solução até à configuração técnica, testes de aceitação pelo utilizador (UAT), transição (cutover) e acompanhamento intensivo pós-arranque.",
+              "Arranque (Go-Live) e Migração de Dados SAP SuccessFactors: Direção prática da transformação de dados, extração de sistemas legados e migração sem sobressaltos, assegurando a integridade dos dados no lançamento do sistema.",
+              "Transformação de Dados e Processos de Recursos Humanos: Experiência prática na otimização de fluxos de trabalho para agilizar a prestação de serviços de Recursos Humanos e modernizar os fluxos de dados empresariais."
+            ]
+          },
+          {
+            "heading": "Operações Diárias (BAU) de Sistemas de Informação de Recursos Humanos:",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "Liderança de Pedidos de Alteração do HRIS: Gestão de pedidos de alteração do sistema, garantindo a execução atempada, o controlo de custos e o cumprimento dos resultados e benefícios previstos do projeto.",
+              "Impulso à Automação de Recursos Humanos: Supervisão de iniciativas de automação, aconselhamento sobre soluções inovadoras em parceria com a área de IS&T e melhoria da eficiência operacional.",
+              "Simplificação e Automação de Processos de Recursos Humanos: Identificação de oportunidades de melhoria do sistema, simplificação e automação de processos centrais de Recursos Humanos e colaboração com a IS&T na implementação de soluções.",
+              "Estratégia e Implementação de HRIS: Atuação como Gestor de Portfólio de HRIS, liderança da implementação de projetos de ponta a ponta (do planeamento à implementação) e definição de estratégias de apoio ao crescimento do negócio.",
+              "Colaboração com Partes Interessadas e Formação: Fomento de relações sólidas com as partes interessadas, comunicação de alterações de processos e ministração de formação nos sistemas aos utilizadores de Recursos Humanos e Administração."
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "Senior HR Technology Specialist - MGM Macau (美高梅澳門)"
+        ],
+        "period": "Out 2018 - Dez 2024",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "Sistema de Informação de Recursos Humanos:",
+            "boldHeading": false,
+            "bulletSymbol": "✦",
+            "items": [
+              "Prestação de apoio especializado e desenvolvimento em Workday no dia a dia, incluindo configuração prática de processos de negócio (BP), carregamento de dados (EIB), testes e análise de problemas.",
+              "Colaboração em pedidos de melhoria e novas funcionalidades, recolhendo requisitos, desenhando soluções, realizando testes e validando alterações, assegurando o desempenho global do sistema.",
+              "Trabalho estreito com parceiros de negócio de Recursos Humanos para disponibilizar soluções valiosas que aumentem a eficiência dos processos e proporcionem uma experiência de utilizador de elevada qualidade.",
+              "Implementação proativa de controlos de sistema para otimizar as operações.",
+              "Colaboração com colegas na identificação de melhorias de processos e recomendação de otimizações de sistema alinhadas com a evolução das necessidades do negócio.",
+              "Agendamento de relatórios personalizados em Workday e ServiceNow para os destinatários relevantes.",
+              "Apoio ao lançamento de novas funcionalidades, analisando recursos novos ou automaticamente disponibilizados na configuração existente."
+            ]
+          },
+          {
+            "heading": "Relatórios e Análise de Recursos Humanos:",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "Análise de dados para a direção superior de apoio à tomada de decisões estratégicas ao nível da empresa.",
+              "Manutenção do quadro de efetivos, controlando o ritmo de recrutamento em função do volume de negócio.",
+              "Refinamento de relatórios governamentais regulares com o objetivo de destacar a solidez da empresa.",
+              "Realização de análises de dados de Recursos Humanos sobre diversos temas para otimização do negócio.",
+              "Apresentação de indicadores complexos de forma acessível aos públicos-alvo relevantes."
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "HR Manager (Oversea Payroll) - Suncity Group (太陽城集團)"
+        ],
+        "period": "Mai 2018 - Jul 2018",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "Supervisão das operações de ciclo salarial no estrangeiro (Manila):",
+            "boldHeading": true,
+            "bulletSymbol": "✧",
+            "items": [
+              "Gestão das operações de processamento salarial no estrangeiro em Manila (quinzenal).",
+              "Cálculo de assiduidade e tempos de trabalho (férias anuais, licença sem vencimento, maternidade, paternidade, acidente de trabalho, etc.).",
+              "Cálculo de rubricas salariais de casino (gorjetas, rácio de ganhos/perdas, incentivos de rolagem, bónus KPI, etc.).",
+              "Colaboração estreita com o fornecedor local, com verificação cruzada dos resultados para fins de auditoria e segurança.",
+              "Revisão das contribuições obrigatórias locais: SSS das Filipinas, PAG-IBIG, Philhealth e impostos associados."
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "Payroll Master - JW Marriott Hotel Macau (澳門JW萬豪酒店)",
+          "Payroll Master - The Ritz-Carlton, Macau (澳門麗思卡爾頓酒店)"
+        ],
+        "period": "Jul 2014 - Mai 2018",
+        "isCurrent": false,
+        "leadText": "Gestão integral de todo o ciclo de processamento salarial, responsável pelos salários de 1300+ colaboradores dos dois hotéis:",
+        "subSections": [
+          {
+            "heading": "Fase de pré-abertura:",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "Estabelecimento de Procedimentos Operacionais Padrão (SOP) e regras de cálculo em conformidade com as normas corporativas e a legislação local.",
+              "Parceria com as áreas de Tecnologias de Informação e C&B na implementação do sistema salarial, escalas de serviço e sistema de pedidos de licença.",
+              "Elaboração de listagens de códigos, mapeamento e configuração de interligação de sistemas.",
+              "Processamento manual dos salários mensais (antes da entrada em funcionamento do sistema).",
+              "Tratamento do Imposto Profissional (P-Tax) e respetivas provisões, bem como soluções de pagamento líquido de impostos."
+            ]
+          },
+          {
+            "heading": "Fase pós-abertura e de operação:",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "Ponto de escalonamento para problemas de processamento mensal e execução de medidas corretivas.",
+              "Apoio ao sistema no processamento salarial e no cálculo e execução de pagamentos extraordinários.",
+              "Cálculo de rubricas salariais de casino (gorjetas, rácio de ganhos/perdas, incentivos de rolagem, bónus KPI, etc.).",
+              "Retenção na fonte, contribuições para o SSF e fundo de previdência e reconciliação anual M3/M4.",
+              "Reportagem mensal de provisões (férias anuais, bónus, etc.) para o Razão Geral (GL)."
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "Payroll Supervisor - Sands China Ltd. (澳門金沙中國)"
+        ],
+        "period": "Set 2010 - Jul 2014",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "Gestão de operações salariais regionais de grande escala:",
+            "boldHeading": true,
+            "bulletSymbol": "✧",
+            "items": [
+              "Assegurar a exatidão de todos os fatores relacionados com o processamento salarial através de introdução de transações e dados gerados pelo sistema.",
+              "Segunda revisão da informação salarial no mapa de salários, incluindo todos os ajustamentos de rendimentos e deduções.",
+              "Integração de dados de escalas no sistema salarial e manutenção do sistema de gestão de turnos.",
+              "Plano de pensões e Fundo de Segurança Social de Macau (SSF).",
+              "Ciclo mensal de processamento salarial de Hong Kong (100 colaboradores) e reconciliação e provisão do MPF.",
+              "Análise e cálculo de casos de acidente de trabalho e tratamento de processos junto da Direção dos Serviços para os Assuntos Laborais.",
+              "Provisão mensal no Razão Geral (GL) (férias anuais, subsídio de férias, horas extraordinárias, etc.).",
+              "Supervisão da coordenação de impressão de recibos de vencimento, conservação de registos salariais e linha de atendimento para questões salariais."
+            ]
+          }
+        ]
+      },
+      {
+        "titles": [
+          "Receiving Clerk - JW Marriott Hotel Shenzhen (金茂深圳JW万豪酒店)"
+        ],
+        "period": "Abr 2009 - Ago 2009 (estágio)",
+        "isCurrent": false,
+        "subSections": [
+          {
+            "heading": "",
+            "boldHeading": false,
+            "bulletSymbol": "✧",
+            "items": [
+              "Receção e processamento de entregas, contabilizando mercadorias recebidas com base em faturas e relatórios de receção.",
+              "Verificação e acompanhamento de inventário, bem como reconciliação de faturas para emissão de relatórios de receção, garantindo a exatidão.",
+              "Atualização dos artigos recebidos no cais de descarga no sistema (MC) e coordenação do transporte de mercadorias.",
+              "Garantia da emissão de notas de crédito em caso de divergências e submissão às Contas a Pagar (AP) juntamente com a fatura.",
+              "Apoio na elaboração da lista de faturas não recebidas no final do período contabilístico."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "Formação",
+    "icon": "fa-certificate",
+    "items": [
+      {
+        "institution": "Universidade de Jinan (暨南大學)",
+        "period": "2006 - 2010",
+        "degree": "Licenciatura em Gestão"
+      },
+      {
+        "institution": "Escola Dos Moradores de Macau (澳門坊眾學校)",
+        "period": "2000 - 2006",
+        "degree": "Conclusão do Ensino Secundário (Form 6)"
+      }
+    ]
+  },
+  "certifications": {
+    "title": "Certificações",
+    "icon": "fa-id-badge",
+    "items": [
+      {
+        "title": "Tableau Desktop Specialist",
+        "titleUrl": "",
+        "date": "Out 2021",
+        "detailText": "Tableau Desktop Certification",
+        "detailUrl": "https://www.credly.com/badges/217c77c1-b0c6-4237-b722-c14b2eb013ca"
+      },
+      {
+        "title": "Microsoft Office Specialist",
+        "titleUrl": "",
+        "date": "Abr 2021",
+        "detailText": "Microsoft Excel Expert",
+        "detailUrl": "https://www.credly.com/badges/d9a861f7-6f45-4655-a65a-f160371042e1"
+      },
+      {
+        "title": "The TOEIC® program",
+        "titleUrl": "https://www.ets.org/toeic.html",
+        "date": "Ago 2019",
+        "detailText": "Pontuação: 790",
+        "detailUrl": ""
+      }
+    ]
+  },
+  "footer": {
+    "linkedinText": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/kada1120/",
+    "pdfButtonText": "Descarregar PDF",
+    "pdfFilename": "cv_xkada_com.pdf",
+    "pdfUrl": "",
+    "siteUrl": "https://cv.xkada.com",
+    "authorName": "Kada",
+    "authorUrl": "https://kada1120.com"
+  }
+}
