@@ -266,10 +266,57 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     margin-left: 8px;
     cursor: pointer;
   }
+  .pdf-btn.is-generating {
+    opacity: 0.7;
+    pointer-events: none;
+    cursor: wait;
+  }
+  /* Dedicated desktop grid rules while exporting PDF via html2pdf.js */
+  html.pdf-export-page,
+  html.pdf-export-page body {
+    overflow-x: visible !important;
+  }
+  #cv-root.pdf-exporting {
+    width: 1131px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 16px 0 20px 0 !important;
+    background-color: #f1f1f1 !important;
+  }
+  #cv-root.pdf-exporting .w3-third {
+    width: 33.33333% !important;
+    float: left !important;
+  }
+  #cv-root.pdf-exporting .w3-twothird {
+    width: 66.66666% !important;
+    float: left !important;
+  }
   @media print {
+    @page { size: A4 portrait; margin: 8mm; }
     .no-print { display: none !important; }
-    body { background-color: #fff !important; }
+    body {
+      background-color: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #cv-root {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-top: 0 !important;
+    }
+    .w3-third { width: 33.33333% !important; float: left !important; }
+    .w3-twothird { width: 66.66666% !important; float: left !important; }
     .w3-card, .w3-card-4 { box-shadow: none !important; }
+    h2, h5, h6 {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    #work-list > .w3-container,
+    #edu-list > .w3-container,
+    #cert-list > .w3-container {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -484,7 +531,9 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     liEl.textContent = ft.linkedinText || 'LinkedIn';
 
     const pdfEl = document.getElementById('footer-pdf-link');
-    pdfEl.textContent = ft.pdfButtonText || 'Download PDF';
+    const pdfButtonLabel = ft.pdfButtonText || 'Download PDF';
+    pdfEl.textContent = pdfButtonLabel;
+    pdfEl.classList.remove('is-generating');
     if (ft.pdfUrl) {
       pdfEl.href = ft.pdfUrl;
       pdfEl.setAttribute('download', ft.pdfFilename || 'cv_xkada_com.pdf');
@@ -492,21 +541,125 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     } else {
       pdfEl.href = '#download-pdf';
       pdfEl.removeAttribute('download');
+      let isGeneratingPdf = false;
+
       pdfEl.onclick = function(e) {
         e.preventDefault();
+        if (isGeneratingPdf) return;
         const filename = ft.pdfFilename || 'cv_xkada_com.pdf';
-        if (typeof html2pdf !== 'undefined') {
-          const element = document.getElementById('cv-root');
-          html2pdf().set({
-            margin: 5,
-            filename: filename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(element).save();
-        } else {
+        if (typeof html2pdf === 'undefined') {
           window.print();
+          return;
         }
+
+        isGeneratingPdf = true;
+        pdfEl.classList.add('is-generating');
+        pdfEl.textContent = 'Generating PDF...';
+
+        const element = document.getElementById('cv-root');
+        const oldScrollX = window.scrollX || window.pageXOffset || 0;
+        const oldScrollY = window.scrollY || window.pageYOffset || 0;
+        const oldBg = document.body.style.backgroundColor;
+
+        const restore = function() {
+          element.classList.remove('pdf-exporting');
+          document.documentElement.classList.remove('pdf-export-page');
+          document.body.style.backgroundColor = oldBg;
+          window.scrollTo(oldScrollX, oldScrollY);
+          isGeneratingPdf = false;
+          pdfEl.classList.remove('is-generating');
+          pdfEl.textContent = pdfButtonLabel;
+        };
+
+        const waitForAssets = function() {
+          const waits = [];
+          const avatarImg = document.getElementById('profile-avatar');
+          if (avatarImg && avatarImg.getAttribute('src') && !avatarImg.complete) {
+            waits.push(new Promise(function(resolve) {
+              avatarImg.addEventListener('load', resolve, { once: true });
+              avatarImg.addEventListener('error', resolve, { once: true });
+              setTimeout(resolve, 1500);
+            }));
+          }
+          if (document.fonts && document.fonts.ready) {
+            waits.push(Promise.race([
+              document.fonts.ready.catch(function() {}),
+              new Promise(function(resolve) { setTimeout(resolve, 800); })
+            ]));
+          }
+          return Promise.all(waits);
+        };
+
+        const nextFrames = function() {
+          return new Promise(function(resolve) {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(resolve);
+            });
+          });
+        };
+
+        document.documentElement.classList.add('pdf-export-page');
+        element.classList.add('pdf-exporting');
+        document.body.style.backgroundColor = '#f1f1f1';
+        window.scrollTo(0, 0);
+
+        waitForAssets().then(nextFrames).then(function() {
+          const pxToMm = 25.4 / 96;
+          const wPx = element.scrollWidth;
+          const hPx = element.scrollHeight;
+          const pdfW = wPx * pxToMm;
+          const pdfH = (hPx + 6) * pxToMm;
+
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          const maxArea = isIOS ? 15000000 : 60000000;
+          const maxSide = isIOS ? 12000 : 16000;
+          const safeScale = Math.max(
+            1,
+            Math.min(2, Math.sqrt(maxArea / Math.max(1, wPx * hPx)), maxSide / Math.max(1, wPx, hPx))
+          );
+
+          return html2pdf().set({
+            margin: 0,
+            filename: filename,
+            image: { type: 'jpeg', quality: 0.96 },
+            pagebreak: { mode: [] },
+            html2canvas: {
+              scale: safeScale,
+              useCORS: true,
+              scrollX: 0,
+              scrollY: 0,
+              width: wPx,
+              height: hPx,
+              windowWidth: Math.max(1200, wPx + 40),
+              backgroundColor: '#f1f1f1',
+              onclone: function(clonedDoc) {
+                clonedDoc.documentElement.style.overflow = 'visible';
+                clonedDoc.body.style.overflow = 'visible';
+                clonedDoc.body.style.margin = '0';
+                clonedDoc.body.style.padding = '0';
+                clonedDoc.body.style.backgroundColor = '#f1f1f1';
+                const clonedRoot = clonedDoc.getElementById('cv-root');
+                if (clonedRoot) {
+                  clonedRoot.classList.add('pdf-exporting');
+                  clonedRoot.style.margin = '0';
+                }
+              }
+            },
+            jsPDF: {
+              unit: 'mm',
+              format: [pdfW, pdfH],
+              orientation: pdfW > pdfH ? 'landscape' : 'portrait',
+              compress: true
+            }
+          }).from(element).save();
+        }).catch(function(err) {
+          console.error('PDF export failed, falling back to print:', err);
+          restore();
+          window.print();
+        }).then(function() {
+          if (isGeneratingPdf) restore();
+        });
       };
     }
 
