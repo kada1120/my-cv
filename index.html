@@ -276,20 +276,40 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   html.pdf-export-page body {
     overflow-x: visible !important;
   }
-  #cv-root.pdf-exporting {
+  #pdf-capture-area.pdf-exporting {
     width: 1131px !important;
     max-width: none !important;
     margin: 0 !important;
-    padding: 16px 0 20px 0 !important;
+    padding: 0 !important;
     background-color: #f1f1f1 !important;
   }
-  #cv-root.pdf-exporting .w3-third {
+  #pdf-capture-area.pdf-exporting #cv-root {
+    width: 1131px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 16px 0 0 0 !important;
+    background-color: #f1f1f1 !important;
+  }
+  #pdf-capture-area.pdf-exporting .w3-third {
     width: 33.33333% !important;
     float: left !important;
   }
-  #cv-root.pdf-exporting .w3-twothird {
+  #pdf-capture-area.pdf-exporting .w3-twothird {
     width: 66.66666% !important;
     float: left !important;
+  }
+  #pdf-capture-area.pdf-exporting #cv-footer {
+    width: 100% !important;
+    margin-top: 16px !important;
+    margin-bottom: 0 !important;
+    padding: 12px 16px !important;
+    clear: both !important;
+  }
+  #pdf-capture-area.pdf-exporting #cv-footer p {
+    margin: 8px 0 !important;
+  }
+  #pdf-capture-area.pdf-exporting .no-pdf {
+    display: none !important;
   }
   @media print {
     @page { size: A4 portrait; margin: 8mm; }
@@ -299,14 +319,32 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
+    #pdf-capture-area,
     #cv-root {
       width: 100% !important;
       max-width: 100% !important;
-      margin-top: 0 !important;
+      margin: 0 !important;
     }
     .w3-third { width: 33.33333% !important; float: left !important; }
     .w3-twothird { width: 66.66666% !important; float: left !important; }
     .w3-card, .w3-card-4 { box-shadow: none !important; }
+    #cv-footer {
+      width: 100% !important;
+      margin-top: 12px !important;
+      padding: 8px 16px !important;
+      clear: both !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #cv-footer p {
+      margin: 4px 0 !important;
+    }
+    #cv-footer a {
+      color: #fff !important;
+      text-decoration: underline !important;
+    }
     h2, h5, h6 {
       break-after: avoid;
       page-break-after: avoid;
@@ -329,6 +367,9 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   <button type="button" onclick="document.getElementById('json-file-input').click()">選擇 resume.json</button>
   <input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
 </div>
+
+<!-- PDF Capture Area (includes main CV grid + footer) -->
+<div id="pdf-capture-area">
 
 <!-- Page Container -->
 <div id="cv-root" class="w3-content w3-margin-top" style="max-width:1400px;">
@@ -389,11 +430,14 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <!-- End Page Container -->
 </div>
 
-<footer class="w3-container w3-teal w3-center w3-margin-top no-print">
+<footer id="cv-footer" class="w3-container w3-teal w3-center w3-margin-top">
   <p>Find me on <a id="footer-linkedin" href="#" target="_blank" style="color:white">LinkedIn</a></p>
-  <p><a id="footer-pdf-link" href="#download-pdf" class="pdf-btn">Download PDF</a></p>
+  <p id="footer-pdf-row" class="no-print no-pdf"><a id="footer-pdf-link" href="#download-pdf" class="pdf-btn">Download PDF</a></p>
   <p><a id="footer-site" href="#" target="_blank"></a> by <a id="footer-author" href="#" target="_blank"></a></p>
 </footer>
+
+<!-- End PDF Capture Area -->
+</div>
 
 <script>
 (function() {
@@ -556,7 +600,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         pdfEl.classList.add('is-generating');
         pdfEl.textContent = 'Generating PDF...';
 
-        const element = document.getElementById('cv-root');
+        const element = document.getElementById('pdf-capture-area');
         const oldScrollX = window.scrollX || window.pageXOffset || 0;
         const oldScrollY = window.scrollY || window.pageYOffset || 0;
         const oldBg = document.body.style.backgroundColor;
@@ -606,9 +650,9 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         waitForAssets().then(nextFrames).then(function() {
           const pxToMm = 25.4 / 96;
           const wPx = element.scrollWidth;
-          const hPx = element.scrollHeight;
+          const hPx = Math.max(element.scrollHeight, Math.ceil(element.getBoundingClientRect().height));
           const pdfW = wPx * pxToMm;
-          const pdfH = (hPx + 6) * pxToMm;
+          const pdfH = (hPx + 2) * pxToMm;
 
           const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -639,10 +683,10 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
                 clonedDoc.body.style.margin = '0';
                 clonedDoc.body.style.padding = '0';
                 clonedDoc.body.style.backgroundColor = '#f1f1f1';
-                const clonedRoot = clonedDoc.getElementById('cv-root');
-                if (clonedRoot) {
-                  clonedRoot.classList.add('pdf-exporting');
-                  clonedRoot.style.margin = '0';
+                const clonedArea = clonedDoc.getElementById('pdf-capture-area');
+                if (clonedArea) {
+                  clonedArea.classList.add('pdf-exporting');
+                  clonedArea.style.margin = '0';
                 }
               }
             },
