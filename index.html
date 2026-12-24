@@ -767,6 +767,37 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     });
   }
 
+  function resolveSiteInfo(footerConfig) {
+    const ft = footerConfig || {};
+    const fallbackSiteUrl = ft.siteUrl || '';
+    const fallbackPdfName = ft.pdfFilename || 'cv_xkada_com.pdf';
+    try {
+      const protocol = window.location.protocol;
+      const origin = window.location.origin;
+      const hostname = (window.location.hostname || '').toLowerCase();
+      const isHttp = (protocol === 'http:' || protocol === 'https:') && origin && origin !== 'null';
+      const isLocalHost = !hostname ||
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname === '::1' ||
+        hostname === '[::1]' ||
+        hostname.endsWith('.local') ||
+        /^(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[0-1])\.)/.test(hostname);
+
+      if (isHttp && !isLocalHost) {
+        const safeHost = hostname.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+        return {
+          siteUrl: origin,
+          pdfFilename: safeHost ? (safeHost + '.pdf') : fallbackPdfName
+        };
+      }
+    } catch (_) {}
+    return {
+      siteUrl: fallbackSiteUrl,
+      pdfFilename: fallbackPdfName
+    };
+  }
+
   function updateUrlLangParam(lang) {
     try {
       const url = new URL(window.location.href);
@@ -902,8 +933,9 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       return `<div class="w3-container"><h5 class="w3-opacity"><b>${titleInner}</b></h5><h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>${escapeHtml(item.date)}</h6><p>${detailInner}${isLast ? '<br>' : ''}</p></div>${isLast ? '' : '<hr>'}`;
     }).join('');
 
-    // Footer
+    // Footer (auto-resolve siteUrl & pdfFilename from current origin on live domains)
     const ft = data.footer || {};
+    const resolvedSite = resolveSiteInfo(ft);
     const findEl = document.getElementById('footer-find-label');
     if (findEl) findEl.textContent = ui.findMeOn;
 
@@ -911,7 +943,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     liEl.href = ft.linkedinUrl || '#';
     liEl.textContent = ft.linkedinText || 'LinkedIn';
 
-    const basePdfName = ft.pdfFilename || 'cv_xkada_com.pdf';
+    const basePdfName = resolvedSite.pdfFilename;
     const localizedPdfName = renderLang === 'en'
       ? basePdfName
       : basePdfName.replace(/\.pdf$/i, '') + '_' + renderLang + '.pdf';
@@ -1100,8 +1132,8 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     }
 
     const siteEl = document.getElementById('footer-site');
-    siteEl.href = ft.siteUrl || '#';
-    siteEl.textContent = ft.siteUrl || '';
+    siteEl.href = resolvedSite.siteUrl || '#';
+    siteEl.textContent = resolvedSite.siteUrl || '';
 
     const authEl = document.getElementById('footer-author');
     if (authEl) authEl.textContent = ft.authorName || '';
