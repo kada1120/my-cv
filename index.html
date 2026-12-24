@@ -380,7 +380,37 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   /* Dedicated desktop grid rules while exporting PDF via html2pdf.js */
   html.pdf-export-page,
   html.pdf-export-page body {
-    overflow-x: visible !important;
+    width: 1131px !important;
+    min-width: 1131px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+    background-color: #f1f1f1 !important;
+  }
+  html.pdf-export-page .html2pdf__overlay {
+    position: absolute !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
+    bottom: auto !important;
+    width: 1131px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #f1f1f1 !important;
+  }
+  html.pdf-export-page .html2pdf__container {
+    position: relative !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
+    width: 1131px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    background: #f1f1f1 !important;
   }
   #pdf-capture-area.pdf-exporting {
     width: 1131px !important;
@@ -961,10 +991,12 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         element.classList.add('pdf-exporting');
         document.body.style.backgroundColor = '#f1f1f1';
         window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
 
         waitForAssets().then(nextFrames).then(function() {
           const pxToMm = 25.4 / 96;
-          const wPx = element.scrollWidth;
+          const wPx = 1131;
           const hPx = Math.max(element.scrollHeight, Math.ceil(element.getBoundingClientRect().height));
           const pdfW = wPx * pxToMm;
           const pdfH = (hPx + 2) * pxToMm;
@@ -988,23 +1020,66 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
               useCORS: true,
               scrollX: 0,
               scrollY: 0,
+              x: 0,
+              y: 0,
               width: wPx,
               height: hPx,
-              windowWidth: Math.max(1200, wPx + 40),
+              windowWidth: wPx,
               backgroundColor: '#f1f1f1',
               onclone: function(clonedDoc) {
                 clonedDoc.documentElement.lang = htmlLang;
                 clonedDoc.documentElement.setAttribute('data-lang', renderLang);
-                clonedDoc.documentElement.style.overflow = 'visible';
-                clonedDoc.body.style.overflow = 'visible';
-                clonedDoc.body.style.margin = '0';
-                clonedDoc.body.style.padding = '0';
-                clonedDoc.body.style.backgroundColor = '#f1f1f1';
-                const clonedArea = clonedDoc.getElementById('pdf-capture-area');
-                if (clonedArea) {
+                clonedDoc.documentElement.classList.add('pdf-export-page');
+                clonedDoc.documentElement.style.setProperty('width', wPx + 'px', 'important');
+                clonedDoc.documentElement.style.setProperty('min-width', wPx + 'px', 'important');
+                clonedDoc.documentElement.style.setProperty('margin', '0', 'important');
+                clonedDoc.documentElement.style.setProperty('padding', '0', 'important');
+                clonedDoc.documentElement.style.setProperty('overflow', 'visible', 'important');
+                clonedDoc.body.style.setProperty('width', wPx + 'px', 'important');
+                clonedDoc.body.style.setProperty('min-width', wPx + 'px', 'important');
+                clonedDoc.body.style.setProperty('margin', '0', 'important');
+                clonedDoc.body.style.setProperty('padding', '0', 'important');
+                clonedDoc.body.style.setProperty('position', 'relative', 'important');
+                clonedDoc.body.style.setProperty('overflow', 'visible', 'important');
+                clonedDoc.body.style.setProperty('background-color', '#f1f1f1', 'important');
+                const clonedLangBar = clonedDoc.getElementById('lang-bar');
+                if (clonedLangBar) clonedLangBar.style.setProperty('display', 'none', 'important');
+                const clonedBanner = clonedDoc.getElementById('local-loader-banner');
+                if (clonedBanner) clonedBanner.style.setProperty('display', 'none', 'important');
+                clonedDoc.querySelectorAll('.html2pdf__overlay').forEach(function(ov) {
+                  ov.style.setProperty('position', 'absolute', 'important');
+                  ov.style.setProperty('left', '0', 'important');
+                  ov.style.setProperty('right', 'auto', 'important');
+                  ov.style.setProperty('top', '0', 'important');
+                  ov.style.setProperty('bottom', 'auto', 'important');
+                  ov.style.setProperty('width', wPx + 'px', 'important');
+                  ov.style.setProperty('height', 'auto', 'important');
+                  ov.style.setProperty('margin', '0', 'important');
+                  ov.style.setProperty('padding', '0', 'important');
+                  ov.style.setProperty('overflow', 'visible', 'important');
+                  ov.style.setProperty('opacity', '1', 'important');
+                  ov.style.setProperty('background', '#f1f1f1', 'important');
+                });
+                clonedDoc.querySelectorAll('.html2pdf__container').forEach(function(ct) {
+                  ct.style.setProperty('position', 'relative', 'important');
+                  ct.style.setProperty('left', '0', 'important');
+                  ct.style.setProperty('right', 'auto', 'important');
+                  ct.style.setProperty('top', '0', 'important');
+                  ct.style.setProperty('width', wPx + 'px', 'important');
+                  ct.style.setProperty('margin', '0', 'important');
+                  ct.style.setProperty('padding', '0', 'important');
+                  ct.style.setProperty('transform', 'none', 'important');
+                  ct.style.setProperty('background', '#f1f1f1', 'important');
+                });
+                clonedDoc.querySelectorAll('#pdf-capture-area').forEach(function(clonedArea) {
                   clonedArea.classList.add('pdf-exporting');
-                  clonedArea.style.margin = '0';
-                }
+                  clonedArea.style.setProperty('width', wPx + 'px', 'important');
+                  clonedArea.style.setProperty('max-width', 'none', 'important');
+                  clonedArea.style.setProperty('margin', '0', 'important');
+                  clonedArea.style.setProperty('padding', '0', 'important');
+                  clonedArea.style.setProperty('left', '0', 'important');
+                  clonedArea.style.setProperty('transform', 'none', 'important');
+                });
               }
             },
             jsPDF: {
