@@ -279,6 +279,8 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   }
   .lang-group {
     display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     background: #fff;
     border-radius: 999px;
@@ -296,6 +298,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
   }
   .lang-btn:hover {
     background: #e0f2f1;
@@ -308,6 +311,15 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   .lang-btn:disabled {
     opacity: 0.6;
     cursor: wait;
+  }
+  @media (max-width: 520px) {
+    .lang-group {
+      border-radius: 16px;
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
   }
   #lang-status {
     font-size: 12px;
@@ -329,26 +341,36 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     background: #e0f2f1;
     color: #004d40;
   }
-  /* System CJK font stacks for crisp web & html2canvas PDF rendering */
-  html[data-lang="zh-Hant"],
-  html[data-lang="zh-Hant"] body,
-  html[data-lang="zh-Hant"] h1,
-  html[data-lang="zh-Hant"] h2,
-  html[data-lang="zh-Hant"] h3,
-  html[data-lang="zh-Hant"] h4,
-  html[data-lang="zh-Hant"] h5,
-  html[data-lang="zh-Hant"] h6 {
-    font-family: "Roboto", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  /* System CJK & Latin font stacks for crisp web & html2canvas PDF rendering */
+  html[data-lang="zh-mo"],
+  html[data-lang="zh-mo"] body,
+  html[data-lang="zh-mo"] h1,
+  html[data-lang="zh-mo"] h2,
+  html[data-lang="zh-mo"] h3,
+  html[data-lang="zh-mo"] h4,
+  html[data-lang="zh-mo"] h5,
+  html[data-lang="zh-mo"] h6 {
+    font-family: "Roboto", "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
   }
-  html[data-lang="zh-Hans"],
-  html[data-lang="zh-Hans"] body,
-  html[data-lang="zh-Hans"] h1,
-  html[data-lang="zh-Hans"] h2,
-  html[data-lang="zh-Hans"] h3,
-  html[data-lang="zh-Hans"] h4,
-  html[data-lang="zh-Hans"] h5,
-  html[data-lang="zh-Hans"] h6 {
+  html[data-lang="zh-cn"],
+  html[data-lang="zh-cn"] body,
+  html[data-lang="zh-cn"] h1,
+  html[data-lang="zh-cn"] h2,
+  html[data-lang="zh-cn"] h3,
+  html[data-lang="zh-cn"] h4,
+  html[data-lang="zh-cn"] h5,
+  html[data-lang="zh-cn"] h6 {
     font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  }
+  html[data-lang="pt"],
+  html[data-lang="pt"] body,
+  html[data-lang="pt"] h1,
+  html[data-lang="pt"] h2,
+  html[data-lang="pt"] h3,
+  html[data-lang="pt"] h4,
+  html[data-lang="pt"] h5,
+  html[data-lang="pt"] h6 {
+    font-family: "Roboto", sans-serif;
   }
   .pdf-btn.is-generating {
     opacity: 0.7;
@@ -456,9 +478,10 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <div id="lang-bar" class="no-print no-pdf" aria-label="Language Switcher">
   <span id="lang-status" role="status" aria-live="polite"></span>
   <div class="lang-group" role="group" aria-label="CV Language">
-    <button type="button" class="lang-btn active" data-lang="en">EN</button>
-    <button type="button" class="lang-btn" data-lang="zh-Hant">繁體中文</button>
-    <button type="button" class="lang-btn" data-lang="zh-Hans">簡體中文</button>
+    <button type="button" class="lang-btn active" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="zh-mo">繁體中文</button>
+    <button type="button" class="lang-btn" data-lang="zh-cn">簡體中文</button>
+    <button type="button" class="lang-btn" data-lang="pt">Português</button>
   </div>
 </div>
 
@@ -527,7 +550,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <footer id="cv-footer" class="w3-container w3-teal w3-center w3-margin-top">
   <p><span id="footer-find-label">Find me on</span> <a id="footer-linkedin" href="#" target="_blank" style="color:white">LinkedIn</a></p>
   <p id="footer-pdf-row" class="no-print no-pdf"><a id="footer-pdf-link" href="#download-pdf" class="pdf-btn">Download PDF</a></p>
-  <p><a id="footer-site" href="#" target="_blank"></a> by <a id="footer-author" href="#" target="_blank"></a></p>
+  <p><a id="footer-site" href="#" target="_blank"></a> by <span id="footer-author"></span></p>
 </footer>
 
 <!-- End PDF Capture Area -->
@@ -536,56 +559,60 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
 <script>
 (function() {
   // =========================================================================
-  // 多語言即時翻譯設定（只需維護一份英文 resume.json）
-  // 1) 部署好 Cloudflare Worker（worker.js + wrangler.toml）後，把網址填入 workerUrl
-  //    例如：'https://cv-translate.你的子網域.workers.dev' 或 'https://cv.xkada.com/api/translate'
-  // 2) 若 workerUrl 留空或暫時無法連線，前端會自動嘗試載入 staticFiles 中的對應靜態 JSON
+  // 純靜態多語言設定（免後端、免 Cloudflare、免 API Key）
+  // 只需在同目錄放置對應 JSON（注意 GitHub Pages 檔名區分大小寫）：
+  // - 英文（主檔）：resume.json
+  // - 繁體中文（澳門）：resume.zh-mo.json  -> 網址結尾 ?lang=zh-mo
+  // - 簡體中文：resume.zh-cn.json          -> 網址結尾 ?lang=zh-cn
+  // - 葡萄牙文：resume.pt.json             -> 網址結尾 ?lang=pt
+  // 提示：譯本 JSON 內的 profile.avatar 留空字串 "" 即可，前端會自動補回主檔頭像。
+  //      所有工作職稱（workExperience.jobs[].titles）亦會強制保留英文主檔原文。
   // =========================================================================
   const TRANSLATION_CONFIG = {
-    workerUrl: '',
     staticFiles: {
-      'zh-Hant': 'resume.zh-Hant.json',
-      'zh-Hans': 'resume.zh-Hans.json'
-    },
-    cachePrefix: 'kada_cv_i18n_v1_'
+      'zh-mo': 'resume.zh-mo.json',
+      'zh-cn': 'resume.zh-cn.json',
+      'pt': 'resume.pt.json'
+    }
+  };
+
+  const LANG_HTML_ATTR = {
+    en: 'en',
+    'zh-mo': 'zh-MO',
+    'zh-cn': 'zh-CN',
+    pt: 'pt-PT'
   };
 
   const CACHE_KEY = 'kada_resume_json_cache_v1';
-  const PCT_RE = /^\s*\d+(\.\d+)?\s*%\s*$/;
 
   const UI_TEXT = {
     en: {
       findMeOn: 'Find me on',
       pdfBtnFallback: 'Download PDF',
       generatingPdf: 'Generating PDF...',
-      translating: '',
-      cachedBadge: '',
-      aiBadge: '',
-      staticBadge: '',
-      unconfigured: '',
-      errorFallback: ''
+      loading: '',
+      missingFile: ''
     },
-    'zh-Hant': {
+    'zh-mo': {
       findMeOn: '聯絡我：',
       pdfBtnFallback: '下載 PDF',
       generatingPdf: '產生 PDF 中...',
-      translating: 'AI 即時翻譯中（首次約需 5–15 秒，之後快取秒開）…',
-      cachedBadge: '繁體中文（AI 翻譯 · 已快取）',
-      aiBadge: '繁體中文（AI 即時翻譯完成）',
-      staticBadge: '繁體中文（靜態譯本）',
-      unconfigured: '尚未設定翻譯 API（workerUrl），且找不到 resume.zh-Hant.json；目前維持顯示英文原版。',
-      errorFallback: '即時翻譯暫時無法使用，已維持顯示英文原版。'
+      loading: '載入繁體中文版中…',
+      missingFile: '找不到 resume.zh-mo.json，目前維持顯示英文原版。'
     },
-    'zh-Hans': {
+    'zh-cn': {
       findMeOn: '联系我：',
       pdfBtnFallback: '下载 PDF',
       generatingPdf: '生成 PDF 中...',
-      translating: 'AI 实时翻译中（首次约需 5–15 秒，之后缓存秒开）…',
-      cachedBadge: '简体中文（AI 翻译 · 已缓存）',
-      aiBadge: '简体中文（AI 实时翻译完成）',
-      staticBadge: '简体中文（静态译本）',
-      unconfigured: '尚未设置翻译 API（workerUrl），且找不到 resume.zh-Hans.json；目前保持显示英文原版。',
-      errorFallback: '实时翻译暂时无法使用，已保持显示英文原版。'
+      loading: '加载简体中文版中…',
+      missingFile: '找不到 resume.zh-cn.json，目前保持显示英文原版。'
+    },
+    pt: {
+      findMeOn: 'Encontre-me no',
+      pdfBtnFallback: 'Descarregar PDF',
+      generatingPdf: 'A gerar PDF...',
+      loading: 'A carregar versão em português…',
+      missingFile: 'Ficheiro resume.pt.json não encontrado; a apresentar a versão em inglês.'
     }
   };
 
@@ -593,7 +620,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   let currentData = null;
   let currentLang = 'en';
   let activeRequestId = 0;
-  let sourceHashCache = null;
+  const localFileOverrides = {};
 
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
@@ -605,7 +632,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       .replace(/'/g, '&#39;');
   }
 
-  // Allow only safe inline bold/break tags inside summary paragraphs after AI translation
+  // Allow only safe inline bold/break tags inside summary paragraphs
   function sanitizeSummaryHtml(str) {
     const escaped = escapeHtml(str);
     return escaped
@@ -624,148 +651,69 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   function normalizeLang(val) {
     if (!val) return 'en';
     const lower = String(val).trim().toLowerCase();
-    if (lower === 'zh-hant' || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower === 'tc' || lower === 'hant') {
-      return 'zh-Hant';
+    if (lower === 'zh-mo' || lower === 'zh-hant' || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'tc' || lower === 'hant') {
+      return 'zh-mo';
     }
-    if (lower === 'zh-hans' || lower === 'zh-cn' || lower === 'zh-sg' || lower === 'sc' || lower === 'hans') {
-      return 'zh-Hans';
+    if (lower === 'zh-cn' || lower === 'zh-hans' || lower === 'zh-sg' || lower === 'sc' || lower === 'hans') {
+      return 'zh-cn';
+    }
+    if (lower === 'pt' || lower === 'pt-pt' || lower === 'pt-mo' || lower === 'pt-br' || lower === 'portuguese') {
+      return 'pt';
     }
     return 'en';
   }
 
-  // Must match worker.js extractTranslatable() identically so hashes & paths align
-  function extractTranslatable(d) {
-    const out = {};
-    const add = function(path, val) {
-      if (typeof val === 'string' && val.trim()) out[path] = val;
-    };
-
-    if (d && d.meta) add('meta.title', d.meta.title);
-
-    const p = (d && d.profile) || {};
-    add('profile.role', p.role);
-    add('profile.location', p.location);
-
-    (d && d.sidebarSections || []).forEach(function(sec, i) {
-      add('sidebarSections.' + i + '.title', sec.title);
-      if (sec.type === 'bullet_groups') {
-        (sec.groups || []).forEach(function(g, j) {
-          add('sidebarSections.' + i + '.groups.' + j + '.name', g.name);
-          (g.items || []).forEach(function(it, k) {
-            add('sidebarSections.' + i + '.groups.' + j + '.items.' + k, it);
-          });
-        });
-      } else if (sec.type === 'skill_bars') {
-        (sec.items || []).forEach(function(it, j) {
-          add('sidebarSections.' + i + '.items.' + j + '.name', it.name);
-          if (typeof it.label === 'string' && it.label.trim() && !PCT_RE.test(it.label)) {
-            add('sidebarSections.' + i + '.items.' + j + '.label', it.label);
-          }
-        });
-      } else if (sec.type === 'language_bars') {
-        (sec.items || []).forEach(function(it, j) {
-          add('sidebarSections.' + i + '.items.' + j + '.name', it.name);
-        });
-      }
-    });
-
-    const s = (d && d.summary) || {};
-    add('summary.title', s.title);
-    (s.paragraphs || []).forEach(function(para, i) {
-      add('summary.paragraphs.' + i, para);
-    });
-
-    const w = (d && d.workExperience) || {};
-    add('workExperience.title', w.title);
-    (w.jobs || []).forEach(function(job, i) {
-      (job.titles || []).forEach(function(t, j) {
-        add('workExperience.jobs.' + i + '.titles.' + j, t);
-      });
-      add('workExperience.jobs.' + i + '.period', job.period);
-      if (job.isCurrent && job.currentLabel) {
-        add('workExperience.jobs.' + i + '.currentLabel', job.currentLabel);
-      }
-      if (job.leadText) {
-        add('workExperience.jobs.' + i + '.leadText', job.leadText);
-      }
-      (job.subSections || []).forEach(function(sub, j) {
-        add('workExperience.jobs.' + i + '.subSections.' + j + '.heading', sub.heading);
-        (sub.items || []).forEach(function(it, k) {
-          add('workExperience.jobs.' + i + '.subSections.' + j + '.items.' + k, it);
-        });
-      });
-    });
-
-    const e = (d && d.education) || {};
-    add('education.title', e.title);
-    (e.items || []).forEach(function(it, i) {
-      add('education.items.' + i + '.institution', it.institution);
-      add('education.items.' + i + '.degree', it.degree);
-    });
-
-    const c = (d && d.certifications) || {};
-    add('certifications.title', c.title);
-    (c.items || []).forEach(function(it, i) {
-      add('certifications.items.' + i + '.title', it.title);
-      add('certifications.items.' + i + '.date', it.date);
-      add('certifications.items.' + i + '.detailText', it.detailText);
-    });
-
-    return out;
+  function detectLangFromFilename(filename) {
+    const lower = String(filename || '').toLowerCase();
+    if (/(?:zh[-_]?mo|zh[-_]?hant|zh[-_]?tw|zh[-_]?hk)\.json$/.test(lower)) return 'zh-mo';
+    if (/(?:zh[-_]?cn|zh[-_]?hans|zh[-_]?sg)\.json$/.test(lower)) return 'zh-cn';
+    if (/(?:^|[._-])pt(?:[-_](?:pt|mo|br))?\.json$/.test(lower)) return 'pt';
+    return null;
   }
 
-  function applyTranslationMap(baseData, map) {
-    const cloned = deepClone(baseData);
-    Object.keys(map || {}).forEach(function(path) {
-      const val = map[path];
-      if (typeof val !== 'string') return;
-      const parts = path.split('.');
-      let target = cloned;
-      for (let i = 0; i < parts.length - 1; i++) {
-        const key = parts[i];
-        const idx = /^\d+$/.test(key) ? Number(key) : key;
-        if (target === null || target === undefined || !(idx in target)) {
-          target = null;
-          break;
-        }
-        target = target[idx];
-      }
-      if (target !== null && target !== undefined) {
-        const last = parts[parts.length - 1];
-        const lastIdx = /^\d+$/.test(last) ? Number(last) : last;
-        if (lastIdx in target && typeof target[lastIdx] === 'string') {
-          target[lastIdx] = val;
-        }
-      }
-    });
-    return cloned;
-  }
+  function mergeStaticTranslation(baseData, staticJson) {
+    const merged = deepClone(staticJson);
 
-  function fallbackHash(str) {
-    let h1 = 0xdeadbeef ^ str.length;
-    let h2 = 0x41c6ce57 ^ str.length;
-    for (let i = 0; i < str.length; i++) {
-      const ch = str.charCodeAt(i);
-      h1 = Math.imul(h1 ^ ch, 2654435761);
-      h2 = Math.imul(h2 ^ ch, 1597334677);
+    // Keep base meta fields (e.g. favicon) when omitted or blank
+    merged.meta = Object.assign({}, baseData.meta || {}, merged.meta || {});
+    if (!merged.meta.favicon && baseData.meta && baseData.meta.favicon) {
+      merged.meta.favicon = baseData.meta.favicon;
     }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
-  }
-
-  async function computeSourceHash(data) {
-    const serialized = JSON.stringify(extractTranslatable(data));
-    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-      try {
-        const buf = new TextEncoder().encode(serialized);
-        const digest = await window.crypto.subtle.digest('SHA-256', buf);
-        return Array.from(new Uint8Array(digest)).map(function(b) {
-          return b.toString(16).padStart(2, '0');
-        }).join('').slice(0, 16);
-      } catch (_) {}
+    if (!merged.meta.title && baseData.meta && baseData.meta.title) {
+      merged.meta.title = baseData.meta.title;
     }
-    return fallbackHash(serialized);
+
+    // Restore profile defaults and Base64 avatar when omitted or empty string
+    const baseProfile = baseData.profile || {};
+    const transProfile = (staticJson && staticJson.profile) || {};
+    merged.profile = Object.assign({}, baseProfile, transProfile);
+    if (!transProfile.avatar) merged.profile.avatar = baseProfile.avatar || '';
+    if (!transProfile.name) merged.profile.name = baseProfile.name || '';
+    if (!transProfile.nameColor) merged.profile.nameColor = baseProfile.nameColor || '';
+    if (!transProfile.email) merged.profile.email = baseProfile.email || '';
+    if (!transProfile.phone) merged.profile.phone = baseProfile.phone || '';
+
+    // Preserve footer links, filename, and author name defaults when omitted or blank
+    const baseFooter = baseData.footer || {};
+    const transFooter = (staticJson && staticJson.footer) || {};
+    merged.footer = Object.assign({}, baseFooter, transFooter);
+    ['linkedinText', 'linkedinUrl', 'pdfFilename', 'siteUrl', 'authorName'].forEach(function(key) {
+      if (!merged.footer[key] && baseFooter[key]) merged.footer[key] = baseFooter[key];
+    });
+
+    // Always preserve ALL original job titles from resume.json
+    if (baseData.workExperience && Array.isArray(baseData.workExperience.jobs) &&
+        merged.workExperience && Array.isArray(merged.workExperience.jobs)) {
+      merged.workExperience.jobs = merged.workExperience.jobs.map(function(job, idx) {
+        const origJob = baseData.workExperience.jobs[idx];
+        if (origJob && Array.isArray(origJob.titles)) {
+          return Object.assign({}, job, { titles: origJob.titles.slice() });
+        }
+        return job;
+      });
+    }
+
+    return merged;
   }
 
   function setStatus(message, type) {
@@ -801,36 +749,14 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     } catch (_) {}
   }
 
-  function buildWorkerEndpoint(workerUrl, lang) {
-    const trimmed = workerUrl.trim();
-    const sep = trimmed.indexOf('?') === -1 ? '?' : '&';
-    return trimmed + sep + 'lang=' + encodeURIComponent(lang);
-  }
-
-  function readLocalTranslationCache(lang, hash) {
-    try {
-      const raw = localStorage.getItem(TRANSLATION_CONFIG.cachePrefix + lang + '_' + hash);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' ? parsed : null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function writeLocalTranslationCache(lang, hash, map) {
-    try {
-      localStorage.setItem(TRANSLATION_CONFIG.cachePrefix + lang + '_' + hash, JSON.stringify(map));
-    } catch (_) {}
-  }
-
   function renderResume(data, lang) {
     const renderLang = normalizeLang(lang || currentLang);
+    const htmlLang = LANG_HTML_ATTR[renderLang] || 'en';
     currentLang = renderLang;
     currentData = data;
     const ui = UI_TEXT[renderLang] || UI_TEXT.en;
 
-    document.documentElement.lang = renderLang;
+    document.documentElement.lang = htmlLang;
     document.documentElement.setAttribute('data-lang', renderLang);
 
     // Meta
@@ -1067,7 +993,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
               windowWidth: Math.max(1200, wPx + 40),
               backgroundColor: '#f1f1f1',
               onclone: function(clonedDoc) {
-                clonedDoc.documentElement.lang = renderLang;
+                clonedDoc.documentElement.lang = htmlLang;
                 clonedDoc.documentElement.setAttribute('data-lang', renderLang);
                 clonedDoc.documentElement.style.overflow = 'visible';
                 clonedDoc.body.style.overflow = 'visible';
@@ -1103,8 +1029,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
     siteEl.textContent = ft.siteUrl || '';
 
     const authEl = document.getElementById('footer-author');
-    authEl.href = ft.authorUrl || '#';
-    authEl.textContent = ft.authorName || '';
+    if (authEl) authEl.textContent = ft.authorName || '';
   }
 
   async function switchLanguage(requestedLang, options) {
@@ -1126,89 +1051,49 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       return;
     }
 
-    const ui = UI_TEXT[lang] || UI_TEXT['zh-Hant'];
-    updateLangButtons(lang, true);
+    const ui = UI_TEXT[lang] || UI_TEXT.en;
 
-    if (!sourceHashCache) {
-      sourceHashCache = await computeSourceHash(originalData);
-      if (reqId !== activeRequestId) return;
-    }
-
-    // 1) Browser localStorage cache hit (hash matches current English resume.json)
-    const cachedMap = readLocalTranslationCache(lang, sourceHashCache);
-    if (cachedMap) {
-      const translatedData = applyTranslationMap(originalData, cachedMap);
-      renderResume(translatedData, lang);
+    // If user manually dropped a translated JSON file in local file:// mode
+    if (localFileOverrides[lang]) {
+      const mergedLocal = mergeStaticTranslation(originalData, localFileOverrides[lang]);
+      renderResume(mergedLocal, lang);
       updateLangButtons(lang, false);
-      setStatus(ui.cachedBadge, 'ok');
+      setStatus('', '');
       return;
     }
 
-    setStatus(ui.translating, '');
-
-    // 2) Cloudflare Worker real-time AI translation (with Worker KV hash cache)
-    const workerUrl = (TRANSLATION_CONFIG.workerUrl || '').trim();
-    if (workerUrl) {
-      try {
-        const res = await fetch(buildWorkerEndpoint(workerUrl, lang), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const payload = await res.json();
-        if (reqId !== activeRequestId) return;
-        if (payload && payload.translations && typeof payload.translations === 'object') {
-          const translatedData = applyTranslationMap(originalData, payload.translations);
-          writeLocalTranslationCache(lang, sourceHashCache, payload.translations);
-          renderResume(translatedData, lang);
-          updateLangButtons(lang, false);
-          setStatus(payload.cached ? ui.cachedBadge : ui.aiBadge, 'ok');
-          return;
-        }
-        throw new Error('Invalid translation payload');
-      } catch (err) {
-        console.warn('Worker translation failed, trying static fallback:', err);
-        if (reqId !== activeRequestId) return;
-      }
-    }
-
-    // 3) Static translated JSON fallback (e.g. resume.zh-Hant.json from GitHub Actions)
     const staticFile = TRANSLATION_CONFIG.staticFiles && TRANSLATION_CONFIG.staticFiles[lang];
-    if (staticFile) {
-      try {
-        const res = await fetch(staticFile, { cache: 'no-store' });
-        if (res.ok) {
-          const staticJson = await res.json();
-          if (reqId !== activeRequestId) return;
-          // Accept either a full resume JSON or a flat translation map
-          let translatedData;
-          if (staticJson && staticJson.translations && typeof staticJson.translations === 'object') {
-            translatedData = applyTranslationMap(originalData, staticJson.translations);
-          } else if (staticJson && (staticJson.workExperience || staticJson.summary || staticJson.profile)) {
-            translatedData = deepClone(originalData);
-            const merged = Object.assign({}, staticJson);
-            if (!merged.profile || !merged.profile.avatar) {
-              merged.profile = Object.assign({}, originalData.profile, merged.profile || {});
-              merged.profile.avatar = originalData.profile.avatar;
-            }
-            translatedData = merged;
-          } else {
-            translatedData = applyTranslationMap(originalData, staticJson);
-          }
-          renderResume(translatedData, lang);
-          updateLangButtons(lang, false);
-          setStatus(ui.staticBadge, 'ok');
-          return;
-        }
-      } catch (_) {}
+    if (!staticFile) {
+      renderResume(originalData, 'en');
+      updateLangButtons('en', false);
+      setStatus(ui.missingFile, 'error');
+      return;
     }
 
-    if (reqId !== activeRequestId) return;
+    updateLangButtons(lang, true);
+    if (ui.loading) setStatus(ui.loading, '');
+
+    try {
+      const res = await fetch(staticFile, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const staticJson = await res.json();
+      if (reqId !== activeRequestId) return;
+      const merged = mergeStaticTranslation(originalData, staticJson);
+      renderResume(merged, lang);
+      updateLangButtons(lang, false);
+      setStatus('', '');
+      return;
+    } catch (_) {
+      if (reqId !== activeRequestId) return;
+    }
+
     renderResume(originalData, 'en');
     updateLangButtons('en', false);
-    setStatus(workerUrl ? ui.errorFallback : ui.unconfigured, 'error');
+    setStatus(ui.missingFile, 'error');
   }
 
   function loadBaseResume(parsed, preferredLang) {
     originalData = parsed;
-    sourceHashCache = null;
     renderResume(parsed, 'en');
     const targetLang = normalizeLang(preferredLang);
     if (targetLang !== 'en') {
@@ -1217,6 +1102,39 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
       updateLangButtons('en', false);
       setStatus('', '');
     }
+  }
+
+  function handleUploadedJsonFile(file, isDrop) {
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        const detectedLang = detectLangFromFilename(file.name);
+        if (detectedLang && originalData) {
+          localFileOverrides[detectedLang] = parsed;
+          switchLanguage(detectedLang);
+          if (!isDrop) {
+            document.getElementById('local-loader-msg').innerHTML = '已載入譯本 <b>' + escapeHtml(file.name) + '</b>：';
+          }
+          return;
+        }
+        if (detectedLang && !originalData) {
+          localFileOverrides[detectedLang] = parsed;
+          alert('請先載入英文主檔 resume.json（' + file.name + ' 已暫存，載入主檔後可直接切換）。');
+          return;
+        }
+        try { localStorage.setItem(CACHE_KEY, evt.target.result); } catch (_) {}
+        loadBaseResume(parsed, 'en');
+        if (isDrop) {
+          document.getElementById('local-loader-banner').style.display = 'none';
+        } else {
+          document.getElementById('local-loader-msg').innerHTML = '已載入 <b>' + escapeHtml(file.name) + '</b>（已快取於本機瀏覽器，日後重新整理可自動顯示）：';
+        }
+      } catch (err) {
+        alert('JSON 格式錯誤：' + err.message);
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
   }
 
   // Bind language switcher buttons
@@ -1230,43 +1148,20 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
   // File picker handler for local file:// fallback
   document.getElementById('json-file-input').addEventListener('change', function(e) {
     const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(evt) {
-      try {
-        const parsed = JSON.parse(evt.target.result);
-        try { localStorage.setItem(CACHE_KEY, evt.target.result); } catch (_) {}
-        loadBaseResume(parsed, 'en');
-        document.getElementById('local-loader-msg').innerHTML = '已載入 <b>' + escapeHtml(file.name) + '</b>（已快取於本機瀏覽器，日後重新整理可自動顯示）：';
-      } catch (err) {
-        alert('JSON 格式錯誤：' + err.message);
-      }
-    };
-    reader.readAsText(file, 'UTF-8');
+    if (file) handleUploadedJsonFile(file, false);
   });
 
-  // Drag-and-drop JSON support anywhere on page
+  // Drag-and-drop JSON support anywhere on page (supports resume.json & translated JSONs)
   document.body.addEventListener('dragover', function(e) { e.preventDefault(); });
   document.body.addEventListener('drop', function(e) {
     e.preventDefault();
     const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if (file && file.name.toLowerCase().endsWith('.json')) {
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        try {
-          const parsed = JSON.parse(evt.target.result);
-          try { localStorage.setItem(CACHE_KEY, evt.target.result); } catch (_) {}
-          loadBaseResume(parsed, 'en');
-          document.getElementById('local-loader-banner').style.display = 'none';
-        } catch (err) {
-          alert('JSON 格式錯誤：' + err.message);
-        }
-      };
-      reader.readAsText(file, 'UTF-8');
+      handleUploadedJsonFile(file, true);
     }
   });
 
-  // Load resume.json (supports ?data=other.json and ?lang=zh-Hant|zh-Hans)
+  // Load resume.json (supports ?data=other.json and ?lang=zh-mo|zh-cn|pt)
   const params = new URLSearchParams(window.location.search);
   const jsonPath = params.get('data') || 'resume.json';
   const initialLang = normalizeLang(params.get('lang'));
@@ -1286,7 +1181,7 @@ hr{border:0;border-top:1px solid #eee;margin:20px 0}
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           loadBaseResume(JSON.parse(cached), initialLang);
-          document.getElementById('local-loader-msg').innerHTML = '本機快取模式（更新 <b>resume.json</b> 後請點右側重新選取以同步）：';
+          document.getElementById('local-loader-msg').innerHTML = '本機快取模式（更新 <b>resume.json</b> 後請點右側重新選取以同步；亦可直接拖入譯本 JSON 預覽）：';
         }
       } catch (_) {}
     });
